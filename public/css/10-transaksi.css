@@ -1,0 +1,606 @@
+/* ==============================
+   HALAMAN TRANSAKSI
+============================== */
+
+body.halaman-transaksi {
+    --ungu: #7136dc;
+    --ungu-tua: #5422ac;
+    --ungu-muda: #f4efff;
+    --putih: #ffffff;
+    --latar: #f8f9fc;
+    --hitam: #242233;
+    --abu: #858292;
+    --batas: #eae8f0;
+
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background: var(--latar);
+    color: var(--hitam);
+    min-height: 100vh;
+}
+
+.halaman-transaksi * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.halaman-transaksi a {
+    text-decoration: none;
+}
+
+
+/* NAVBAR */
+
+.halaman-transaksi .navbar {
+    background: var(--putih);
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--batas);
+}
+
+.logo {
+    color: var(--ungu);
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -1.8px;
+}
+
+.aman {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--abu);
+}
+
+.aman i {
+    font-size: 20px;
+    color: var(--ungu);
+}
+
+
+/* WADAH */
+
+.wadah {
+    width: 100%;
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 24px;
+}
+
+
+/* TAHAPAN */
+
+.tahapan {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 45px;
+}
+
+.tahap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #a3a0af;
+}
+
+.tahap span {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #eae8ef;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.tahap p {
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.tahap.aktif,
+.tahap.selesai {
+    color: var(--ungu);
+}
+
+.tahap.aktif span,
+.tahap.selesai span {
+    background: var(--ungu);
+    color: var(--putih);
+}
+
+.garis {
+    width: 60px;
+    height: 2px;
+    background: #dedce5;
+}
+
+.garis-selesai {
+    background: var(--ungu);
+}
+
+
+/* TOMBOL KEMBALI */
+
+.kembali {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    margin-bottom: 20px;
+    background: var(--putih);
+    color: var(--ungu);
+    border: 1px solid #ddd0f9;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.kembali:hover {
+    background: var(--ungu);
+    color: var(--putih);
+    border-color: var(--ungu);
+}
+
+
+/* JUDUL */
+
+.judul {
+    margin-bottom: 30px;
+}
+
+.judul h1 {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.8px;
+    margin-bottom: 8px;
+}
+
+.judul p {
+    font-size: 14px;
+    color: var(--abu);
+}
+
+
+/* ISI TRANSAKSI */
+
+.isi-transaksi {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: start;
+    gap: 25px;
+}
+
+
+/* KARTU TRANSAKSI */
+
+.kartu-transaksi {
+    background: var(--putih);
+    border: 1px solid var(--batas);
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.025);
+}
+
+.kartu-transaksi h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 22px;
+}
+
+
+/* PESANAN */
+
+.pesanan {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--ungu-muda);
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+.ikon-pesanan {
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+    background: #e6d9ff;
+    color: var(--ungu);
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 25px;
+}
+
+.pesanan h3 {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.pesanan p {
+    font-size: 12px;
+    color: var(--abu);
+    margin-top: 5px;
+}
+
+
+/* DETAIL */
+
+.detail {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--batas);
+}
+
+.detail p {
+    font-size: 12px;
+    color: var(--abu);
+    margin-bottom: 8px;
+}
+
+.detail h4 {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.detail-akhir {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+
+/* STATUS */
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 12px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.status.menunggu {
+    background: #fff3dc;
+    color: #ad760c;
+}
+
+.status.berhasil {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.status.gagal {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+
+/* KARTU PEMBAYARAN */
+
+.kartu-bayar {
+    background: var(--putih);
+    border: 1px solid var(--batas);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.025);
+}
+
+.judul-bayar {
+    padding: 28px;
+    background: linear-gradient(120deg, #5422ac, #793de0);
+    color: var(--putih);
+}
+
+.judul-bayar p {
+    font-size: 13px;
+    color: #e1d3ff;
+    margin-bottom: 10px;
+}
+
+.judul-bayar h2 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.judul-bayar span {
+    font-size: 12px;
+    color: #e1d3ff;
+}
+
+.isi-bayar {
+    padding: 28px;
+}
+
+.isi-bayar h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+
+/* METODE PEMBAYARAN */
+
+.metode-bayar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid #ddd0f9;
+    background: #fcfaff;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.ikon-bayar {
+    color: var(--ungu);
+    font-size: 26px;
+}
+
+.metode-bayar h4 {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.metode-bayar p {
+    font-size: 11px;
+    color: var(--abu);
+    margin-top: 4px;
+}
+
+.ikon-centang {
+    margin-left: auto;
+    color: var(--ungu);
+    font-size: 18px;
+}
+
+.pilihan-bayar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 14px;
+}
+
+.pilihan-bayar span {
+    font-size: 10px;
+    padding: 6px 10px;
+    border: 1px solid var(--batas);
+    border-radius: 5px;
+    color: var(--abu);
+}
+
+.halaman-transaksi hr {
+    border: none;
+    border-top: 1px solid var(--batas);
+    margin: 24px 0;
+}
+
+
+/* TOMBOL BAYAR */
+
+.tombol-bayar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 16px;
+    background: var(--ungu);
+    color: var(--putih);
+    border: none;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.tombol-bayar:hover {
+    background: var(--ungu-tua);
+    color: var(--putih);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(113, 54, 220, 0.2);
+}
+
+.tombol-bayar:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.teks-aman {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    font-size: 11px;
+    color: var(--abu);
+    margin-top: 17px;
+}
+
+
+/* NOTIFIKASI */
+
+.notifikasi {
+    display: none;
+    padding: 13px;
+    background: var(--ungu-muda);
+    color: var(--ungu);
+    border-radius: 8px;
+    font-size: 12px;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.pesan-berhasil {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #f0fdf4;
+    color: #15803d;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    font-size: 12px;
+}
+
+.pesan-berhasil i {
+    font-size: 20px;
+}
+
+
+/* INFORMASI */
+
+.informasi {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    background: #f0ebfb;
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 25px;
+}
+
+.informasi i {
+    color: var(--ungu);
+    font-size: 20px;
+}
+
+.informasi h4 {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.informasi p {
+    font-size: 12px;
+    line-height: 1.8;
+    color: #777084;
+}
+
+
+/* TRANSAKSI KOSONG */
+
+.kosong {
+    background: var(--putih);
+    border: 1px solid var(--batas);
+    border-radius: 18px;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.kosong i {
+    font-size: 55px;
+    color: var(--ungu);
+}
+
+.kosong h2 {
+    font-size: 22px;
+    margin: 15px 0 8px;
+}
+
+.kosong p {
+    font-size: 13px;
+    color: var(--abu);
+}
+
+
+/* FOOTER */
+
+.halaman-transaksi footer {
+    text-align: center;
+    padding: 25px;
+    font-size: 12px;
+    color: #a09baa;
+}
+
+
+/* TAMPILAN TABLET */
+
+@media (max-width: 768px) {
+
+    .isi-transaksi {
+        grid-template-columns: 1fr;
+    }
+
+    .wadah {
+        margin: 30px auto;
+    }
+
+    .garis {
+        width: 30px;
+    }
+
+    .tahapan {
+        gap: 10px;
+        margin-bottom: 35px;
+    }
+
+    .judul h1 {
+        font-size: 26px;
+    }
+}
+
+
+/* TAMPILAN HP */
+
+@media (max-width: 480px) {
+
+    .halaman-transaksi .navbar {
+        padding: 16px 20px;
+    }
+
+    .logo {
+        font-size: 26px;
+    }
+
+    .aman {
+        font-size: 10px;
+    }
+
+    .wadah {
+        padding: 0 16px;
+    }
+
+    .tahap {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .tahap p {
+        font-size: 10px;
+    }
+
+    .garis {
+        width: 20px;
+        margin-bottom: 18px;
+    }
+
+    .kartu-transaksi,
+    .isi-bayar,
+    .judul-bayar {
+        padding: 22px;
+    }
+
+    .judul h1 {
+        font-size: 24px;
+    }
+
+    .judul p {
+        font-size: 12px;
+    }
+}

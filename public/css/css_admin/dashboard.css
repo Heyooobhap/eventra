@@ -1,0 +1,554 @@
+
+/* =====================================
+   VARIABEL WARNA
+===================================== */
+
+:root {
+    --ungu-utama: #7c3aed;
+    --ungu-gelap: #6d28d9;
+    --ungu-muda: #ede9fe;
+    --warna-teks: #1f2937;
+    --warna-abu: #64748b;
+    --warna-border: #e9e9ef;
+    --warna-latar: #f8f9fc;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Figtree', sans-serif;
+    background: var(--warna-latar);
+    color: var(--warna-teks);
+}
+
+/* =====================================
+   KONTEN ADMIN
+===================================== */
+
+.konten-admin {
+    margin-left: 260px;
+    min-height: 100vh;
+    min-width: 0;
+}
+
+.isi-dashboard {
+    padding: 30px;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+/* =====================================
+   NAVBAR ADMIN
+===================================== */
+
+.navbar-admin {
+    background: #ffffff;
+    border-bottom: 1px solid var(--warna-border);
+    min-height: 80px;
+    padding: 16px 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.judul-navbar h5 {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.judul-navbar p {
+    font-size: 13px;
+    color: var(--warna-abu);
+    margin: 5px 0 0;
+}
+
+.profil-navbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar-navbar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--ungu-muda);
+    color: var(--ungu-utama);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.nama-navbar h6 {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.nama-navbar p {
+    font-size: 12px;
+    color: var(--warna-abu);
+    margin: 4px 0 0;
+}
+
+/* =====================================
+   BANNER DASHBOARD
+===================================== */
+
+.banner-dashboard {
+    position: relative;
+    overflow: hidden;
+
+    background: linear-gradient(
+        120deg,
+        #5b21b6,
+        #7c3aed,
+        #a78bfa
+    );
+
+    border-radius: 16px;
+    padding: 36px;
+    min-height: 220px;
+    margin-bottom: 32px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    color: #ffffff;
+}
+
+.banner-dashboard::before {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.06);
+    right: -70px;
+    top: -140px;
+    pointer-events: none;
+}
+
+.banner-dashboard::after {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.06);
+    right: 100px;
+    bottom: -170px;
+    pointer-events: none;
+}
+
+.teks-banner {
+    position: relative;
+    z-index: 1;
+}
+
+.label-banner {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #ddd6fe;
+}
+
+.teks-banner h1 {
+    font-size: 34px;
+    font-weight: 800;
+    margin: 12px 0;
+}
+
+.teks-banner p {
+    font-size: 14px;
+    color: #ede9fe;
+    line-height: 1.8;
+    max-width: 520px;
+    margin-bottom: 20px;
+}
+
+.tanggal-banner {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.ikon-banner {
+    position: relative;
+    z-index: 1;
+    font-size: 115px;
+    color: rgba(255, 255, 255, 0.25);
+    margin-right: 30px;
+    transform: rotate(-12deg);
+}
+
+/* =====================================
+   JUDUL BAGIAN
+===================================== */
+
+.judul-bagian {
+    margin-bottom: 20px;
+}
+
+.judul-bagian h4 {
+    font-size: 21px;
+    font-weight: 700;
+    margin: 0 0 6px;
+}
+
+.judul-bagian p {
+    font-size: 13px;
+    color: var(--warna-abu);
+    margin: 0;
+}
+
+/* =====================================
+   RINGKASAN STATISTIK
+===================================== */
+
+.bagian-statistik {
+    margin-bottom: 32px;
+}
+
+.kartu-statistik {
+    height: 100%;
+    background: #ffffff;
+    border: 1px solid var(--warna-border);
+    border-radius: 14px;
+    padding: 24px;
+    transition: 0.2s ease;
+}
+
+.kartu-statistik:hover {
+    transform: translateY(-3px);
+    border-color: #c4b5fd;
+    box-shadow: 0 8px 25px rgba(124, 58, 237, 0.06);
+}
+
+.kepala-statistik {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.ikon-statistik {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 22px;
+    flex-shrink: 0;
+}
+
+.ungu {
+    background: #ede9fe;
+    color: #7c3aed;
+}
+
+.biru {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.hijau {
+    background: #d1fae5;
+    color: #059669;
+}
+
+.label-statistik {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--warna-abu);
+    background: #f8f9fc;
+    padding: 6px 10px;
+    border-radius: 6px;
+}
+
+.kartu-statistik h2 {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--warna-teks);
+    margin: 0 0 8px;
+}
+
+.kartu-statistik p {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0 0 12px;
+}
+
+.keterangan-statistik {
+    font-size: 12px;
+    color: var(--warna-abu);
+}
+
+/* =====================================
+   MANAJEMEN EVENTRA
+===================================== */
+
+.bagian-manajemen {
+    margin-bottom: 25px;
+}
+
+.kartu-manajemen {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    background: #ffffff;
+    border: 1px solid var(--warna-border);
+    border-radius: 13px;
+
+    padding: 24px;
+    margin-bottom: 15px;
+
+    color: var(--warna-teks);
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.kartu-manajemen:hover {
+    border-color: #c4b5fd;
+    background: #fdfcff;
+    color: var(--warna-teks);
+    transform: translateX(3px);
+    box-shadow: 0 5px 20px rgba(124, 58, 237, 0.05);
+}
+
+.ikon-manajemen {
+    width: 58px;
+    height: 58px;
+    border-radius: 13px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 26px;
+    flex-shrink: 0;
+}
+
+.informasi-manajemen {
+    flex: 1;
+    min-width: 0;
+}
+
+.informasi-manajemen h5 {
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0 0 7px;
+}
+
+.informasi-manajemen p {
+    font-size: 13px;
+    color: var(--warna-abu);
+    line-height: 1.7;
+    margin: 0;
+}
+
+.panah-manajemen {
+    width: 38px;
+    height: 38px;
+    border-radius: 9px;
+
+    background: #f5f3ff;
+    color: var(--ungu-utama);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 17px;
+    flex-shrink: 0;
+    transition: 0.2s ease;
+}
+
+.kartu-manajemen:hover .panah-manajemen {
+    background: var(--ungu-utama);
+    color: #ffffff;
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
+.footer-admin {
+    text-align: center;
+    padding: 20px 0 5px;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+/* =====================================
+   RESPONSIVE LAPTOP
+===================================== */
+
+@media (max-width: 1200px) {
+
+    .isi-dashboard {
+        padding: 24px;
+    }
+
+    .ikon-banner {
+        font-size: 90px;
+        margin-right: 0;
+    }
+
+    .kartu-statistik {
+        padding: 20px;
+    }
+
+    .label-statistik {
+        display: none;
+    }
+
+}
+
+/* =====================================
+   RESPONSIVE TABLET
+===================================== */
+
+@media (max-width: 768px) {
+
+    .konten-admin {
+        margin-left: 75px;
+    }
+
+    .isi-dashboard {
+        padding: 18px;
+    }
+
+    .navbar-admin {
+        padding: 15px 18px;
+    }
+
+    .nama-navbar {
+        display: none;
+    }
+
+    .judul-navbar h5 {
+        font-size: 18px;
+    }
+
+    .judul-navbar p {
+        font-size: 11px;
+    }
+
+    .banner-dashboard {
+        padding: 25px;
+        min-height: auto;
+    }
+
+    .teks-banner h1 {
+        font-size: 25px;
+    }
+
+    .teks-banner p {
+        font-size: 13px;
+    }
+
+    .ikon-banner {
+        display: none;
+    }
+
+    .kartu-manajemen {
+        padding: 18px;
+        gap: 14px;
+    }
+
+    .ikon-manajemen {
+        width: 48px;
+        height: 48px;
+        font-size: 22px;
+    }
+
+}
+
+/* =====================================
+   RESPONSIVE HANDPHONE
+===================================== */
+
+@media (max-width: 480px) {
+
+    .isi-dashboard {
+        padding: 12px;
+    }
+
+    .navbar-admin {
+        padding: 12px;
+    }
+
+    .banner-dashboard {
+        padding: 20px;
+    }
+
+    .teks-banner h1 {
+        font-size: 22px;
+    }
+
+    .label-banner {
+        font-size: 9px;
+    }
+
+    .judul-bagian h4 {
+        font-size: 18px;
+    }
+
+    .kartu-statistik {
+        padding: 18px;
+    }
+
+    .kartu-statistik h2 {
+        font-size: 30px;
+    }
+
+    .kartu-manajemen {
+        padding: 14px;
+        gap: 10px;
+    }
+
+    .ikon-manajemen {
+        width: 38px;
+        height: 38px;
+        font-size: 18px;
+    }
+
+    .informasi-manajemen h5 {
+        font-size: 14px;
+    }
+
+    .informasi-manajemen p {
+        font-size: 11px;
+    }
+
+    .panah-manajemen {
+        width: 25px;
+        height: 30px;
+        font-size: 13px;
+    }
+
+}

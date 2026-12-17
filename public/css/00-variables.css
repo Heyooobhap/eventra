@@ -1,0 +1,12 @@
+:root {
+  --ungu: #7C3AED;
+  --lavender: #A78BFA;
+  --hitam: #171717;
+  --putih: #FFFFFF;
+
+ --lavender-soft: rgba(167, 139, 250, 0.16);
+  --garis: rgba(167, 139, 250, 0.30);
+  --abu: rgba(23, 23, 23, 0.55);
+  --tinggi-bar-atas: 76px;
+  --lebar-sidebar: 270px;
+}

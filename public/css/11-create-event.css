@@ -1,0 +1,320 @@
+/* ==============================
+   CREATE EVENT - EVENTRA
+============================== */
+
+:root {
+    --eventra-purple: #7C3AED;
+    --eventra-dark: #5B21B6;
+    --eventra-light: #F3E8FF;
+    --eventra-text: #27213A;
+    --eventra-muted: #77718A;
+    --eventra-border: #E5E0ED;
+    --eventra-background: #F8F7FC;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--eventra-background);
+    color: var(--eventra-text);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.create-container {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 24px 70px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 30px;
+    color: var(--eventra-purple);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.back-link:hover {
+    color: var(--eventra-dark);
+}
+
+.page-heading {
+    margin-bottom: 30px;
+}
+
+.heading-label {
+    color: var(--eventra-purple);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.page-heading h1 {
+    margin: 10px 0;
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.page-heading p {
+    margin: 0;
+    color: var(--eventra-muted);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* ERROR */
+
+.error-box {
+    margin-bottom: 25px;
+    padding: 18px 20px;
+    background: #FFF1F2;
+    border: 1px solid #FECDD3;
+    border-radius: 10px;
+    color: #BE123C;
+}
+
+.error-box ul {
+    margin-bottom: 0;
+    padding-left: 20px;
+}
+
+/* FORM SECTION */
+
+.form-section {
+    margin-bottom: 22px;
+    padding: 28px;
+    background: #FFFFFF;
+    border: 1px solid var(--eventra-border);
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(39, 33, 58, 0.035);
+}
+
+.section-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.section-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    height: 40px;
+    background: var(--eventra-light);
+    color: var(--eventra-purple);
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.section-heading h2 {
+    margin: 0 0 6px;
+    font-size: 19px;
+}
+
+.section-heading p {
+    margin: 0;
+    color: var(--eventra-muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* INPUT */
+
+.form-group {
+    min-width: 0;
+    margin-bottom: 20px;
+}
+
+.form-group:last-child {
+    margin-bottom: 0;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-group label span {
+    color: #E11D48;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid var(--eventra-border);
+    border-radius: 9px;
+    outline: none;
+    background: #FFFFFF;
+    color: var(--eventra-text);
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--eventra-purple);
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+}
+
+.form-group textarea {
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.form-group small {
+    display: block;
+    margin-top: 8px;
+    color: var(--eventra-muted);
+    font-size: 12px;
+}
+
+/* TWO COLUMN */
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.form-row .form-group {
+    margin-bottom: 0;
+}
+
+/* POSTER */
+
+.poster-preview {
+    display: none;
+    margin-top: 15px;
+    padding: 12px;
+    width: fit-content;
+    max-width: 100%;
+    background: var(--eventra-background);
+    border-radius: 10px;
+}
+
+.poster-preview img {
+    display: block;
+    max-width: 220px;
+    max-height: 260px;
+    object-fit: contain;
+    border-radius: 7px;
+}
+
+/* PRICE */
+
+.price-input {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--eventra-border);
+    border-radius: 9px;
+    overflow: hidden;
+}
+
+.price-input:focus-within {
+    border-color: var(--eventra-purple);
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+}
+
+.price-input span {
+    padding: 13px 14px;
+    background: var(--eventra-background);
+    color: var(--eventra-muted);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.price-input input {
+    border: none;
+    border-radius: 0;
+    box-shadow: none !important;
+}
+
+/* BUTTONS */
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.cancel-button,
+.submit-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 46px;
+    padding: 0 22px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.cancel-button {
+    background: #FFFFFF;
+    border: 1px solid var(--eventra-border);
+    color: var(--eventra-text);
+}
+
+.cancel-button:hover {
+    background: #F1EFF5;
+}
+
+.submit-button {
+    border: none;
+    background: var(--eventra-purple);
+    color: #FFFFFF;
+}
+
+.submit-button:hover {
+    background: var(--eventra-dark);
+    transform: translateY(-1px);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+    .create-container {
+        padding: 25px 16px 45px;
+    }
+
+    .page-heading h1 {
+        font-size: 26px;
+    }
+
+    .form-section {
+        padding: 21px 17px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .cancel-button,
+    .submit-button {
+        width: 100%;
+    }
+}

@@ -1,0 +1,649 @@
+/* ===== Halaman register ===== */
+/* Membagi halaman daftar menjadi panel cerita dan panel formulir. */
+.ventra-register-page {
+  min-height: 100vh;
+  margin: 0;
+  background: #fff;
+  color: var(--hitam);
+  font-family: "Figtree", system-ui, sans-serif;
+}
+
+.register-shell {
+  display: grid;
+  min-height: 100vh;
+  grid-template-columns: minmax(0, 0.95fr) minmax(420px, 1.05fr);
+}
+
+/* Panel ungu membangun identitas Ventra dan area pengantar autentikasi. */
+.register-story {
+  position: relative;
+  display: flex;
+  min-height: 100vh;
+  overflow: hidden;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(28px, 5vw, 64px);
+  background: var(--ungu);
+  color: var(--putih);
+}
+
+.register-story::before,
+.register-story::after {
+  position: absolute;
+  width: 390px;
+  height: 390px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.register-story::before {
+  top: 24%;
+  right: -210px;
+}
+
+.register-story::after {
+  right: -145px;
+  bottom: -240px;
+  width: 490px;
+  height: 490px;
+}
+
+/* Logo dan cerita pengantar tetap berada di atas ornamen dekoratif. */
+.register-brand {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 11px;
+  color: #fff;
+  font-size: 1.65rem;
+  font-weight: 800;
+  letter-spacing: -1px;
+  text-decoration: none;
+}
+
+.register-brand-mark {
+  display: grid;
+  width: 38px;
+  height: 45px;
+  place-items: center;
+  clip-path: polygon(0 8%, 12% 8%, 15% 0, 85% 0, 88% 8%, 100% 8%, 100% 92%, 88% 92%, 85% 100%, 15% 100%, 12% 92%, 0 92%);
+  background: #fff;
+  color: var(--ungu);
+  font-size: 1.9rem;
+  font-weight: 900;
+}
+
+.register-brand-star {
+  margin-left: 2px;
+  color: #f9c966;
+  font-size: 0.7em;
+  vertical-align: top;
+}
+
+.register-story-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 520px;
+  margin: auto 0;
+  padding: 52px 0;
+}
+
+.register-overline,
+.carousel-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.register-overline span,
+.carousel-kicker > span {
+  display: inline-block;
+  width: 23px;
+  height: 2px;
+  background: #f9c966;
+}
+
+.register-story-copy h1 {
+  margin: 20px 0 16px;
+  font-size: clamp(2.6rem, 5vw, 4.7rem);
+  font-weight: 800;
+  letter-spacing: -0.07em;
+  line-height: 0.99;
+}
+
+.register-story-copy h1 em {
+  color: #e2d5ff;
+  font-style: normal;
+}
+
+.register-story-copy p {
+  max-width: 405px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 1.02rem;
+  line-height: 1.7;
+}
+
+/* Catatan singkat di bawah panel pengantar, disembunyikan pada layar sempit. */
+.register-story-note {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: fit-content;
+  padding: 13px 17px 13px 13px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.77);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.register-story-note strong {
+  color: #fff;
+  font-size: 0.88rem;
+}
+
+.note-ticket {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 10px;
+  background: #f9c966;
+  color: #2b1750;
+  font-size: 1.2rem;
+}
+
+.note-star {
+  margin-left: 18px;
+  color: #f9c966;
+  font-size: 1.5rem;
+}
+
+.register-side-caption {
+  position: absolute;
+  right: 24px;
+  bottom: 32px;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  writing-mode: vertical-rl;
+}
+
+/* Menjaga form autentikasi berada di tengah panel putih. */
+.register-form-panel {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 44px clamp(24px, 7vw, 100px);
+  background:
+    radial-gradient(circle at 100% 0, rgba(167, 139, 250, 0.13), transparent 34%),
+    #fff;
+}
+
+.register-form-card {
+  width: min(100%, 420px);
+}
+
+.register-form-kicker {
+  color: var(--ungu);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+}
+
+.register-form-card h2 {
+  margin: 9px 0 7px;
+  color: var(--hitam);
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+}
+
+.register-intro {
+  margin: 0 0 24px;
+  color: rgba(23, 23, 23, 0.58);
+  font-size: 0.93rem;
+  line-height: 1.6;
+}
+
+/* Menonjolkan kesalahan validasi tanpa mengubah isi pesan Laravel. */
+.register-errors {
+  margin: 0 0 18px;
+  padding: 10px 13px;
+  border: 1px solid #f1c5c5;
+  border-radius: 9px;
+  background: #fff5f5;
+  color: #9f2929;
+  font-size: 0.84rem;
+}
+
+.register-errors p {
+  margin: 3px 0;
+}
+
+.registration-message-shell {
+  position: relative;
+  margin: 0 0 18px;
+}
+
+.toast-dismiss-toggle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.registration-toast {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px 44px 12px 14px;
+  border: 1px solid #d5c6f3;
+  border-radius: 10px;
+  background: #f5f0ff;
+  color: #312048;
+  font-size: 0.91rem;
+  font-weight: 650;
+  animation: toast-enter 0.4s ease both;
+}
+
+.toast-dismiss-toggle:checked + .registration-toast {
+  display: none;
+}
+
+.registration-toast > span:nth-child(2) {
+  flex: 1;
+}
+
+.toast-check {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ungu);
+  color: #fff;
+}
+
+.toast-dismiss {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  color: #76648f;
+  font-size: 1.4rem;
+  line-height: 1;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.toast-dismiss:hover {
+  color: var(--ungu);
+}
+
+.toast-dismiss-toggle:focus-visible + .registration-toast .toast-dismiss {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+@keyframes toast-enter {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Menyusun label dan kolom input dalam satu alur vertikal. */
+.register-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.register-form label {
+  margin: 15px 0 7px;
+  color: #29232f;
+  font-size: 0.83rem;
+  font-weight: 700;
+}
+
+/* Menyatukan ikon, input, dan kontrol password dalam satu bidang. */
+.register-input-wrap {
+  display: flex;
+  min-height: 49px;
+  align-items: center;
+  gap: 11px;
+  padding: 0 13px;
+  border: 1px solid #e8e4ed;
+  border-radius: 9px;
+  background: #fff;
+  color: #877c92;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.register-input-wrap:focus-within {
+  border-color: var(--ungu);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+}
+
+.register-input-wrap > i {
+  color: var(--lavender);
+  font-size: 1rem;
+}
+
+.register-input-wrap input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--hitam);
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+.register-input-wrap input::placeholder {
+  color: #a49dab;
+}
+
+/* Tombol utama form register dan login. */
+.register-submit {
+  display: flex;
+  min-height: 50px;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  margin-top: 24px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--ungu);
+  color: #fff;
+  font: inherit;
+  font-size: 0.94rem;
+  font-weight: 750;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.register-submit:hover {
+  transform: translateY(-1px);
+  background: #682bd4;
+}
+
+/* Tautan untuk berpindah antara halaman register dan login. */
+.register-login-prompt {
+  margin: 20px 0 0;
+  color: rgba(23, 23, 23, 0.6);
+  font-size: 0.87rem;
+  text-align: center;
+}
+
+.register-login-prompt a {
+  color: var(--ungu);
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.register-login-prompt a:hover {
+  text-decoration: underline;
+}
+
+/* Catatan keamanan dan copyright pada bagian bawah form. */
+.register-footnote {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin: 31px 0 0;
+  color: #928a99;
+  font-size: 0.76rem;
+}
+
+.register-footnote i {
+  color: var(--ungu);
+}
+
+.register-copyright {
+  margin-top: 48px;
+  color: #a49dab;
+  font-size: 0.7rem;
+}
+
+/* ===== Notifikasi register dan carousel dashboard ===== */
+
+
+/* Variasi khusus halaman login */
+/* ===== Variasi halaman login ===== */
+/* Menggunakan layout register dengan aksen gelap khusus untuk login. */
+.ventra-login-page {
+  min-height: 100vh;
+  margin: 0;
+  background: #fff;
+  color: var(--hitam);
+  font-family: "Figtree", system-ui, sans-serif;
+}
+
+.login-story {
+  background:
+    radial-gradient(ellipse at 75% 84%, rgba(124, 58, 237, 0.38), transparent 40%),
+    var(--hitam);
+}
+
+.login-story .register-overline span {
+  background: var(--lavender);
+}
+
+.login-story .register-story-copy h1 em {
+  color: var(--lavender);
+}
+
+.login-story .note-ticket {
+  background: var(--lavender);
+}
+
+.register-optional {
+  color: #938b9b;
+  font-size: 0.76rem;
+  font-weight: 500;
+}
+
+.registration-success-page {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  margin: 0;
+  padding: 24px;
+  background:
+    radial-gradient(ellipse at 85% 12%, rgba(167, 139, 250, 0.2), transparent 30rem),
+    #f8f6fc;
+  color: var(--hitam);
+  font-family: "Figtree", system-ui, sans-serif;
+}
+
+.registration-notice-dismiss {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.registration-success-shell {
+  width: min(100%, 520px);
+}
+
+.registration-notice {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  border: 1px solid #ccebd9;
+  border-radius: 10px;
+  background: #f0fbf4;
+  box-shadow: 0 8px 22px rgba(41, 90, 60, 0.07);
+  color: #247247;
+  font-size: 0.86rem;
+}
+
+.registration-notice p {
+  flex: 1;
+  margin: 0;
+}
+
+.registration-notice-icon {
+  font-size: 1.05rem;
+}
+
+.registration-notice-close {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  place-items: center;
+  border-radius: 7px;
+  color: #3a7651;
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.registration-notice-close:hover {
+  background: #ddf3e5;
+}
+
+.registration-notice-dismiss:checked ~ .registration-success-shell .registration-notice {
+  display: none;
+}
+
+.registration-notice-dismiss:focus-visible ~ .registration-success-shell .registration-notice-close {
+  outline: 3px solid #348254;
+  outline-offset: 2px;
+}
+
+.registration-success-card {
+  padding: clamp(28px, 7vw, 52px);
+  border: 1px solid #eae3f2;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 18px 50px rgba(48, 25, 82, 0.08);
+  text-align: center;
+}
+
+.registration-success-mark {
+  display: grid;
+  width: 62px;
+  height: 62px;
+  margin: 0 auto 19px;
+  place-items: center;
+  border-radius: 18px;
+  background: #f0fbf4;
+  color: #27814d;
+  font-size: 1.8rem;
+}
+
+.registration-success-card h1 {
+  margin: 8px 0;
+  color: #251b32;
+  font-size: clamp(1.6rem, 5vw, 2.1rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+}
+
+.registration-success-card > p {
+  max-width: 370px;
+  margin: 0 auto;
+  color: #81788c;
+  font-size: 0.93rem;
+  line-height: 1.65;
+}
+
+.registration-success-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.registration-register-again,
+.registration-continue-login {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 16px;
+  border: 1px solid #e6dcef;
+  border-radius: 9px;
+  color: #5e4d70;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.registration-register-again:hover {
+  border-color: #cdb8e9;
+  background: #faf7ff;
+  color: #5423a7;
+}
+
+.registration-continue-login {
+  border-color: var(--ungu);
+  background: var(--ungu);
+  color: #fff;
+}
+
+.registration-continue-login:hover {
+  background: #642bc4;
+  color: #fff;
+}
+
+@media (max-width: 575.98px) {
+  .register-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .register-story {
+    min-height: auto;
+    padding: 24px;
+  }
+
+  .register-story-copy {
+    padding: 36px 0;
+  }
+
+  .register-story-copy h1 {
+    font-size: 2.5rem;
+  }
+
+  .register-story-note,
+  .register-side-caption {
+    display: none;
+  }
+
+  .register-form-panel {
+    min-height: auto;
+    padding: 36px 24px;
+  }
+
+  .register-copyright {
+    margin-top: 30px;
+  }
+}

@@ -1,0 +1,164 @@
+/* TIKET SAYA */
+
+    .halaman-tiket {
+            font-family: "Figtree", system-ui, sans-serif;
+            color: var(--hitam);
+        }
+ 
+        /* Judul */
+        .halaman-tiket .judul-halaman {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin: 0 0 20px;
+        }
+ 
+        /* Kotak "Kamu di sini" */
+        .penunjuk-halaman {
+            display: flex;
+            align-items: center;
+            border: 1px solid var(--garis);
+            border-radius: 8px;
+            overflow: hidden;
+            font-size: 0.9rem;
+            margin-bottom: 32px;
+        }
+        .penunjuk-halaman .penunjuk-label {
+            background: var(--lavender-soft);
+            padding: 10px 18px;
+            font-weight: 600;
+        }
+        .penunjuk-halaman .penunjuk-lokasi {
+            padding: 10px 14px;
+            color: var(--abu);
+        }
+ 
+        /* Tab */
+        .tab-tiket {
+            border-bottom: 1px solid var(--garis);
+        }
+        .tab-tiket .nav-link {
+            border: 0;
+            border-bottom: 3px solid transparent;
+            border-radius: 0;
+            background: none;
+            color: var(--abu);
+            font-weight: 600;
+            padding: 14px 28px;
+            min-width: 220px;
+            text-align: center;
+        }
+        .tab-tiket .nav-link:hover {
+            color: var(--ungu);
+        }
+        .tab-tiket .nav-link.active {
+            color: var(--hitam);
+            border-bottom-color: var(--ungu);
+            background: none;
+        }
+        .jumlah-tiket {
+            display: inline-block;
+            margin-left: 8px;
+            padding: 2px 10px;
+            border-radius: 999px;
+            background: var(--lavender-soft);
+            color: var(--ungu);
+            font-size: 0.8rem;
+        }
+ 
+        /* Kartu tiket */
+        .kartu-tiket {
+            display: flex;
+            align-items: stretch;
+            background: var(--putih);
+            border: 1px solid var(--garis);
+            border-radius: 14px;
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+        .kartu-tiket .kartu-tiket-ikon {
+            width: 84px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            background: var(--ungu);
+            color: var(--putih);
+            font-size: 1.8rem;
+        }
+        .kartu-tiket .kartu-tiket-isi {
+            flex: 1;
+            min-width: 0;
+            padding: 16px 20px;
+        }
+        .kartu-tiket .kartu-tiket-nomor {
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            color: var(--abu);
+        }
+        .kartu-tiket .kartu-tiket-nama {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin: 2px 0 10px;
+        }
+        .kartu-tiket .kartu-tiket-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 8px 28px;
+            font-size: 0.92rem;
+            color: var(--abu);
+        }
+        .kartu-tiket .kartu-tiket-info a {
+            display: inline-block;
+            margin-left: auto;
+            text-align: right;
+            text-decoration: none;
+            background: red;
+        }
+        .kartu-tiket .kartu-tiket-info strong {
+            color: var(--hitam);
+            font-weight: 600;
+        }
+        .label-status {
+            flex-shrink: 0;
+            padding: 4px 14px;
+            border-radius: 999px;
+            background: var(--lavender-soft);
+            color: var(--ungu);
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: capitalize;
+        }
+ 
+        /* Tampilan kosong */
+        .tiket-kosong {
+            text-align: center;
+            padding: 72px 0 40px;
+            color: var(--abu);
+        }
+        .tiket-kosong .tiket-kosong-ikon {
+            font-size: 5rem;
+            line-height: 1;
+            color: var(--lavender);
+            margin-bottom: 16px;
+        }
+        .tiket-kosong a {
+            display: inline-block;
+            margin-top: 4px;
+            color: var(--ungu);
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .tiket-kosong a:hover {
+            text-decoration: underline;
+        }
+ 
+        @media (max-width: 575.98px) {
+            .tab-tiket .nav-link { min-width: 0; flex: 1; padding: 12px 8px; }
+            .kartu-tiket .kartu-tiket-ikon { width: 56px; font-size: 1.4rem; }
+        }
+
+        .peserta{
+          margin-left: 300px;
+          margin-top: 100px;
+        }

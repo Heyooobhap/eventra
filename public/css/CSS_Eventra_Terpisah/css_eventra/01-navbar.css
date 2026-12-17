@@ -1,0 +1,258 @@
+/* NAVBAR */
+
+.navbar-custom {
+  background: var(--putih);
+  border-top: 4px solid var(--ungu);
+  min-height: 84px;
+  box-shadow: 0 1px 0 var(--garis);
+  font-family: "Figtree", system-ui, sans-serif;
+}
+ 
+.navbar-custom .nav-link {
+  color: var(--hitam);
+  font-weight: 600;
+}
+ 
+.navbar-custom .nav-link:hover,
+.navbar-custom .nav-link:focus,
+.navbar-custom .nav-link.show {
+  color: var(--ungu);
+}
+ 
+.navbar-custom .navbar-toggler {
+  border-color: var(--garis);
+}
+ 
+.navbar-custom .navbar-toggler:focus {
+  box-shadow: 0 0 0 0.2rem var(--lavender-soft);
+}
+ 
+/* ===== Logo ===== */
+.brand-mark {
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  background: var(--ungu);
+  color: var(--putih);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+}
+ 
+.brand-text {
+  color: var(--hitam);
+  font-weight: 700;
+  font-size: 1.4rem;
+  letter-spacing: 0.5px;
+}
+ 
+/* ===== Search ===== */
+.search-box {
+  background: var(--lavender-soft);
+  border: 1px solid transparent;
+  border-radius: 10px;
+  height: 48px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+ 
+.search-box:focus-within {
+  background: var(--putih);
+  border-color: var(--ungu);
+}
+ 
+.search-box .form-control,
+.search-box .btn {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: var(--hitam);
+}
+ 
+.search-box .form-control::placeholder {
+  color: var(--abu);
+}
+ 
+.search-box .btn {
+  color: var(--ungu);
+}
+ 
+/* ===== Tombol Akun ===== */
+.navbar-custom .btn-account {
+  background: var(--ungu);
+  color: var(--putih);
+  border: 0;
+  border-radius: 999px;
+  padding: 0 20px;
+  height: 44px;
+  font-weight: 600;
+}
+ 
+.navbar-custom .btn-account:hover,
+.navbar-custom .btn-account:focus,
+.navbar-custom .btn-account.show {
+  background: var(--ungu);
+  color: var(--putih);
+  filter: brightness(0.9);
+}
+ 
+/* ===== Dropdown biasa (mis. Kategori versi daftar) ===== */
+.navbar-custom .dropdown-menu:not(.mega-menu):not(.account-menu) {
+  border: 1px solid var(--garis);
+  border-radius: 12px;
+  box-shadow: 0 12px 28px rgba(23, 23, 23, 0.12);
+}
+ 
+.navbar-custom .dropdown-item {
+  color: var(--hitam);
+  font-weight: 500;
+}
+ 
+.navbar-custom .dropdown-item:hover,
+.navbar-custom .dropdown-item:focus {
+  background: var(--lavender-soft);
+  color: var(--ungu);
+}
+ 
+.navbar-custom .dropdown-item:active {
+  background: var(--ungu);
+  color: var(--putih);
+}
+ 
+/* ===== Mega menu Kategori ===== */
+.navbar .nav-item.mega {
+  position: static; /* supaya panel selebar navbar */
+}
+ 
+.mega-menu {
+  width: 100%;
+  left: 0;
+  right: 0;
+  margin-top: 0;
+  border: 0;
+  border-radius: 0 0 16px 16px;
+  padding: 28px 0 32px;
+  background: var(--putih);
+  box-shadow: 0 14px 28px rgba(23, 23, 23, 0.12);
+}
+ 
+.kategori-item {
+  color: var(--hitam);
+  font-weight: 500;
+  text-decoration: none;
+  padding: 4px;
+  border-radius: 14px;
+}
+ 
+.kategori-icon {
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--lavender-soft);
+  color: var(--ungu);
+  font-size: 1.6rem;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+ 
+.kategori-item:hover {
+  color: var(--ungu);
+}
+ 
+.kategori-item:hover .kategori-icon {
+  background: var(--ungu);
+  color: var(--putih);
+}
+ 
+/* ===== Panel Akun ===== */
+.account-menu {
+  width: 340px;
+  max-width: 100%;
+  border: 1px solid var(--garis);
+  border-radius: 16px;
+  padding: 8px 16px 12px;
+  background: var(--putih);
+  box-shadow: 0 12px 32px rgba(23, 23, 23, 0.16);
+}
+ 
+.account-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0 16px;
+  border-bottom: 2px solid var(--garis);
+  margin-bottom: 4px;
+}
+ 
+.account-header > div {
+  min-width: 0; /* supaya nama panjang terpotong (...) */
+}
+ 
+.account-avatar {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--ungu);
+  color: var(--putih);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 1.4rem;
+}
+ 
+.account-name {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--hitam);
+}
+ 
+.account-sub {
+  color: var(--ungu);
+  font-weight: 500;
+  text-decoration: none;
+}
+ 
+.account-sub:hover {
+  text-decoration: underline;
+}
+ 
+.account-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 14px 6px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--hitam);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+ 
+.account-item > i:first-child {
+  font-size: 1.35rem;
+  color: var(--ungu);
+}
+ 
+.account-item .chevron {
+  margin-left: auto;
+  color: var(--lavender);
+  font-size: 0.85rem;
+}
+ 
+.account-item:hover {
+  background: var(--lavender-soft);
+  color: var(--ungu);
+}
+ 
+.account-divider {
+  border-top: 1px solid var(--garis);
+  margin: 4px 0;
+}

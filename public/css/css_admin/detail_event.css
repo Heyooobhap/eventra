@@ -1,0 +1,402 @@
+
+/* KONTEN UTAMA */
+
+.isi-detail-event {
+    padding: 30px;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+/* TOMBOL KEMBALI */
+
+.tombol-kembali {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #7c3aed;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    margin-bottom: 22px;
+    transition: 0.2s ease;
+}
+
+.tombol-kembali:hover {
+    color: #6d28d9;
+    transform: translateX(-3px);
+}
+
+/* KARTU DETAIL */
+
+.kartu-detail {
+    background: #ffffff;
+    border: 1px solid #e9e9ef;
+    border-radius: 14px;
+    padding: 25px;
+}
+
+.judul-kartu {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.keterangan-kartu {
+    font-size: 13px;
+    color: #64748b;
+    line-height: 1.7;
+}
+
+/* POSTER EVENT */
+
+.poster-event {
+    width: 100%;
+    min-height: 280px;
+    background: linear-gradient(135deg, #ede9fe, #ddd6fe);
+    border-radius: 12px;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    color: #7c3aed;
+}
+
+.poster-event i {
+    font-size: 70px;
+}
+
+.poster-event h5 {
+    font-size: 22px;
+    font-weight: 800;
+    margin-top: 15px;
+}
+
+.poster-event p {
+    font-size: 13px;
+    color: #8b5cf6;
+}
+
+.poster-event img {
+    width: 100%;
+    max-height: 450px;
+    object-fit: contain;
+}
+
+/* KEPALA DETAIL */
+
+.kepala-detail {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding: 25px 0;
+    border-bottom: 1px solid #e9e9ef;
+}
+
+.kepala-detail h2 {
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.kepala-detail p {
+    font-size: 14px;
+    color: #64748b;
+    margin: 0;
+}
+
+.kepala-detail p i {
+    margin-right: 5px;
+}
+
+.kepala-detail .status-event {
+    white-space: nowrap;
+}
+
+/* INFORMASI EVENT */
+
+.grid-informasi {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+
+    padding: 25px 0;
+    border-bottom: 1px solid #e9e9ef;
+}
+
+.item-informasi {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ikon-informasi {
+    width: 45px;
+    height: 45px;
+    border-radius: 10px;
+
+    background: #ede9fe;
+    color: #7c3aed;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.item-informasi span {
+    display: block;
+    font-size: 12px;
+    color: #64748b;
+    margin-bottom: 5px;
+}
+
+.item-informasi h6 {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* DESKRIPSI */
+
+.bagian-deskripsi {
+    padding-top: 25px;
+}
+
+.bagian-deskripsi h5 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.bagian-deskripsi p {
+    font-size: 14px;
+    color: #475569;
+    line-height: 1.9;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin-bottom: 0;
+}
+
+/* KOTAK STATUS */
+
+.kotak-status {
+    border-radius: 12px;
+    padding: 25px 15px;
+    text-align: center;
+}
+
+.kotak-status i {
+    font-size: 40px;
+}
+
+.kotak-status h6 {
+    font-size: 17px;
+    font-weight: 700;
+    margin-top: 12px;
+}
+
+.kotak-status p {
+    font-size: 12px;
+    line-height: 1.7;
+    margin: 8px 0 0;
+}
+
+.kotak-status.menunggu {
+    background: #fffbeb;
+    color: #b45309;
+}
+
+.kotak-status.disetujui {
+    background: #f0fdf4;
+    color: #15803d;
+}
+
+.kotak-status.ditolak {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+.kotak-status.nonaktif {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+.waktu-update {
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid #e9e9ef;
+}
+
+.waktu-update span {
+    display: block;
+    font-size: 12px;
+    color: #64748b;
+    margin-bottom: 6px;
+}
+
+.waktu-update strong {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* TINDAKAN ADMIN */
+
+.bagian-aksi-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.tombol-tindakan {
+    width: 100%;
+    min-height: 46px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    border: none;
+    border-radius: 9px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.tindakan-setuju {
+    background: #15803d;
+    color: #ffffff;
+}
+
+.tindakan-setuju:hover {
+    background: #166534;
+}
+
+.tindakan-tolak {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.tindakan-tolak:hover {
+    background: #dc2626;
+    color: #ffffff;
+}
+
+.tindakan-tinjau {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.tindakan-tinjau:hover {
+    background: #b45309;
+    color: #ffffff;
+}
+
+/* ALASAN PENOLAKAN */
+
+.alasan-event {
+    padding: 15px;
+    border-radius: 8px;
+    background: #fef2f2;
+    color: #b91c1c;
+    font-size: 13px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin: 0;
+}
+
+/* INFORMASI */
+
+.informasi-detail {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    background: #f5f3ff;
+    border: 1px solid #ddd6fe;
+    border-radius: 10px;
+
+    padding: 18px;
+    color: #6d28d9;
+}
+
+.informasi-detail i {
+    font-size: 20px;
+}
+
+.informasi-detail p {
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .isi-detail-event {
+        padding: 15px;
+    }
+
+    .kartu-detail {
+        padding: 18px;
+    }
+
+    .poster-event {
+        min-height: 200px;
+    }
+
+    .poster-event i {
+        font-size: 50px;
+    }
+
+    .poster-event h5 {
+        font-size: 18px;
+    }
+
+    .kepala-detail {
+        flex-direction: column;
+    }
+
+    .kepala-detail h2 {
+        font-size: 22px;
+    }
+
+    .grid-informasi {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .isi-detail-event {
+        padding: 10px;
+    }
+
+    .kartu-detail {
+        padding: 15px;
+    }
+
+    .poster-event {
+        min-height: 170px;
+    }
+
+    .kepala-detail h2 {
+        font-size: 19px;
+    }
+
+}

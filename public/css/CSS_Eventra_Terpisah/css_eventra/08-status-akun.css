@@ -1,0 +1,124 @@
+/* Halaman hasil aksi akun: edit berhasil, edit gagal, logout, dan register berhasil. */
+.status-page {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 28px 18px;
+}
+
+.status-card {
+  position: relative;
+  width: min(100%, 520px);
+  overflow: hidden;
+  padding: 42px clamp(22px, 6vw, 52px);
+  border: 1px solid #eae3f2;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 22px 65px rgba(48, 25, 82, 0.1);
+  text-align: center;
+}
+
+.status-card::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--ungu), var(--lavender));
+  content: "";
+}
+
+.status-brand {
+  margin: 0 auto 30px;
+}
+
+.status-icon {
+  display: grid;
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 20px;
+  place-items: center;
+  border-radius: 22px;
+  background: #eee5fb;
+  color: #6939b2;
+  font-size: 2rem;
+}
+
+.status-success-card .status-icon {
+  background: #e7f8ee;
+  color: #27814d;
+}
+
+.status-error-card .status-icon {
+  background: #fff0f2;
+  color: #ad3f59;
+}
+
+.logout-icon {
+  background: #f0eafa;
+  color: #7145b4;
+}
+
+.status-card h1 {
+  margin: 9px 0 8px;
+  color: #251b32;
+  font-size: clamp(1.45rem, 4vw, 1.9rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+}
+
+.status-card > p {
+  max-width: 370px;
+  margin: 0 auto;
+  color: #81788c;
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.status-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.status-actions form {
+  margin: 0;
+}
+
+.logout-confirm-button {
+  border: 0;
+  font-family: inherit;
+}
+
+.status-error-list {
+  display: grid;
+  gap: 7px;
+  margin: 18px 0 0;
+  padding: 13px 15px 13px 34px;
+  border: 1px solid #f1d4db;
+  border-radius: 10px;
+  background: #fff6f7;
+  color: #9c3650;
+  font-size: 0.82rem;
+  text-align: left;
+}
+
+@media (max-width: 480px) {
+  .status-card {
+    padding: 35px 20px;
+  }
+
+  .status-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .status-actions > *,
+  .status-actions form,
+  .status-actions .profile-primary-button,
+  .status-actions .profile-secondary-button {
+    width: 100%;
+  }
+}

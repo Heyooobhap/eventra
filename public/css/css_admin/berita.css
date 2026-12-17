@@ -1,0 +1,600 @@
+
+/* VARIABEL WARNA */
+
+:root {
+    --ungu-utama: #7c3aed;
+    --ungu-gelap: #6d28d9;
+    --ungu-muda: #ede9fe;
+    --warna-teks: #1f2937;
+    --warna-abu: #64748b;
+    --warna-border: #e9e9ef;
+    --warna-latar: #f8f9fc;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Figtree', sans-serif;
+    background: var(--warna-latar);
+    color: var(--warna-teks);
+}
+
+/* KONTEN UTAMA */
+
+.konten-admin {
+    margin-left: 260px;
+    min-height: 100vh;
+    min-width: 0;
+}
+
+.isi-berita {
+    padding: 30px;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+/* NAVBAR */
+
+.navbar-admin {
+    min-height: 80px;
+    padding: 16px 30px;
+    background: #ffffff;
+    border-bottom: 1px solid var(--warna-border);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.judul-navbar h5 {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.judul-navbar p {
+    font-size: 13px;
+    color: var(--warna-abu);
+    margin: 5px 0 0;
+}
+
+.profil-navbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar-navbar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--ungu-muda);
+    color: var(--ungu-utama);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.nama-navbar h6 {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.nama-navbar p {
+    font-size: 12px;
+    color: var(--warna-abu);
+    margin: 4px 0 0;
+}
+
+/* BANNER BERITA */
+
+.banner-berita {
+    background: linear-gradient(
+        120deg,
+        #5b21b6,
+        #7c3aed,
+        #a78bfa
+    );
+
+    color: #ffffff;
+    border-radius: 16px;
+    padding: 35px;
+    margin-bottom: 28px;
+    min-height: 190px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.label-banner {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #ddd6fe;
+}
+
+.banner-berita h1 {
+    font-size: 32px;
+    font-weight: 800;
+    margin: 12px 0;
+}
+
+.banner-berita p {
+    font-size: 14px;
+    color: #ede9fe;
+    max-width: 550px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.ikon-banner {
+    font-size: 95px;
+    color: rgba(255, 255, 255, 0.3);
+    margin-right: 25px;
+    transform: rotate(-12deg);
+}
+
+/* STATISTIK */
+
+.bagian-statistik {
+    margin-bottom: 28px;
+}
+
+.kartu-statistik {
+    height: 100%;
+    background: #ffffff;
+    border: 1px solid var(--warna-border);
+    border-radius: 14px;
+    padding: 24px;
+    transition: 0.2s ease;
+}
+
+.kartu-statistik:hover {
+    transform: translateY(-3px);
+    border-color: #c4b5fd;
+}
+
+.ikon-statistik {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 22px;
+    margin-bottom: 18px;
+}
+
+.ikon-statistik.ungu {
+    background: #ede9fe;
+    color: #7c3aed;
+}
+
+.ikon-statistik.hijau {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.ikon-statistik.oranye {
+    background: #fef3c7;
+    color: #d97706;
+}
+
+.kartu-statistik p {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--warna-abu);
+    margin-bottom: 8px;
+}
+
+.kartu-statistik h2 {
+    font-size: 34px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.kartu-statistik span {
+    font-size: 12px;
+    color: var(--warna-abu);
+}
+
+/* KARTU BERITA */
+
+.kartu-berita {
+    background: #ffffff;
+    border: 1px solid var(--warna-border);
+    border-radius: 14px;
+    padding: 25px;
+}
+
+.kepala-kartu {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.kepala-kartu h4 {
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.kepala-kartu p {
+    font-size: 13px;
+    color: var(--warna-abu);
+    margin: 0;
+}
+
+/* TOMBOL TAMBAH */
+
+.tombol-tambah {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    background: var(--ungu-utama);
+    color: #ffffff;
+
+    border-radius: 9px;
+    padding: 12px 18px;
+
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition: 0.2s;
+}
+
+.tombol-tambah:hover {
+    background: var(--ungu-gelap);
+    color: #ffffff;
+}
+
+/* PENCARIAN DAN FILTER */
+
+.bagian-filter {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.kolom-pencarian {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+}
+
+.kolom-pencarian i {
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    transform: translateY(-50%);
+    color: #94a3b8;
+}
+
+.kolom-pencarian input {
+    width: 100%;
+    height: 45px;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    padding: 10px 15px 10px 42px;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+}
+
+.filter-berita {
+    min-height: 45px;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    padding: 10px 15px;
+    font-family: inherit;
+    font-size: 13px;
+    background: #ffffff;
+    color: #475569;
+    outline: none;
+}
+
+.kolom-pencarian input:focus,
+.filter-berita:focus {
+    border-color: var(--ungu-utama);
+    box-shadow: 0 0 0 3px #ede9fe;
+}
+
+/* TABEL BERITA */
+
+.tabel-berita {
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+.tabel-berita thead th {
+    background: #f8f9fc;
+    color: var(--warna-abu);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 15px;
+    border-bottom: none;
+    white-space: nowrap;
+}
+
+.tabel-berita tbody td {
+    padding: 18px 15px;
+    border-bottom: 1px solid #f0f0f0;
+    color: #475569;
+    white-space: nowrap;
+}
+
+.tabel-berita tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.informasi-berita {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.gambar-berita {
+    width: 65px;
+    height: 48px;
+    border-radius: 8px;
+    background: #ede9fe;
+    color: var(--ungu-utama);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 22px;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.gambar-berita img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.judul-berita {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--warna-teks);
+    margin-bottom: 5px;
+}
+
+.ringkasan-berita {
+    font-size: 12px;
+    color: var(--warna-abu);
+    max-width: 250px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* STATUS BERITA */
+
+.status-berita {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.status-berita.publikasi {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.status-berita.draft {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+/* TOMBOL AKSI */
+
+.bagian-aksi {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.tombol-aksi {
+    width: 34px;
+    height: 34px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 7px;
+    font-size: 14px;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.tombol-edit {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.tombol-edit:hover {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.tombol-hapus {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.tombol-hapus:hover {
+    background: #dc2626;
+    color: #ffffff;
+}
+
+.tombol-publikasi {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.tombol-publikasi:hover {
+    background: #15803d;
+    color: #ffffff;
+}
+
+.tombol-draft {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.tombol-draft:hover {
+    background: #b45309;
+    color: #ffffff;
+}
+
+/* BAGIAN BAWAH TABEL */
+
+.bagian-bawah-tabel {
+    border-top: 1px solid #f0f0f0;
+    padding-top: 18px;
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--warna-abu);
+}
+
+/* MODAL HAPUS */
+
+.modal-content {
+    border: none;
+    border-radius: 16px;
+}
+
+.ikon-hapus-modal {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #fee2e2;
+    color: #dc2626;
+    border-radius: 50%;
+    font-size: 32px;
+}
+
+.modal-body h4 {
+    font-weight: 700;
+    font-size: 22px;
+}
+
+.modal-body p {
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* FOOTER */
+
+.footer-admin {
+    text-align: center;
+    padding: 30px 0 5px;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .konten-admin {
+        margin-left: 75px;
+    }
+
+    .isi-berita {
+        padding: 15px;
+    }
+
+    .navbar-admin {
+        padding: 15px;
+    }
+
+    .nama-navbar,
+    .ikon-banner {
+        display: none;
+    }
+
+    .banner-berita {
+        padding: 24px;
+        min-height: auto;
+    }
+
+    .banner-berita h1 {
+        font-size: 25px;
+    }
+
+    .kartu-statistik,
+    .kartu-berita {
+        padding: 18px;
+    }
+
+    .kepala-kartu,
+    .bagian-filter {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter-berita {
+        width: 100%;
+    }
+
+    .judul-navbar h5 {
+        font-size: 17px;
+    }
+
+    .judul-navbar p {
+        font-size: 11px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .isi-berita {
+        padding: 10px;
+    }
+
+    .banner-berita {
+        padding: 20px;
+    }
+
+    .banner-berita h1 {
+        font-size: 22px;
+    }
+
+    .kartu-statistik h2 {
+        font-size: 28px;
+    }
+
+}

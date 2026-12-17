@@ -1,0 +1,753 @@
+/* Gaya dasar dashboard: latar terang, warna teks, dan font Ventra. */
+.ventra-page {
+  min-height: 100vh;
+  background: #fbfaff;
+  color: #201a2c;
+  font-family: "Figtree", system-ui, sans-serif;
+}
+
+/* Memberi ruang baca di antara banner, kategori, dan daftar event. */
+.ventra-content {
+  padding-top: 45px;
+  padding-bottom: 54px;
+}
+
+.dashboard-welcome {
+  margin-bottom: 43px;
+  padding: clamp(24px, 5vw, 48px);
+  border: 1px solid #e8e1f1;
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 90% 10%, rgba(167, 139, 250, 0.25), transparent 30%),
+    linear-gradient(115deg, #fff, #f8f4ff);
+}
+
+.dashboard-welcome h1 {
+  max-width: 760px;
+  margin: 8px 0 10px;
+  color: #211a2c;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+}
+
+.dashboard-welcome p {
+  max-width: 580px;
+  margin: 0 0 20px;
+  color: #766b84;
+  font-size: 0.98rem;
+  line-height: 1.65;
+}
+
+.dashboard-welcome .callout-link {
+  margin-left: 0;
+}
+
+.dashboard-level-section {
+  margin-bottom: 48px;
+}
+
+.dashboard-mini-carousel {
+  padding: 12px;
+  border: 1px solid #ebe5f2;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #fff, #faf8fd);
+  box-shadow: 0 8px 24px rgba(41, 22, 67, 0.045);
+}
+
+.level-event-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.level-event-card {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 13px;
+  padding: 10px;
+  border: 1px solid #eee8f4;
+  border-radius: 11px;
+  background: #fff;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.16s ease, transform 0.16s ease;
+}
+
+.level-event-card:hover {
+  transform: translateY(-2px);
+  border-color: #cdb8e9;
+  color: inherit;
+}
+
+.level-event-image {
+  width: 68px;
+  height: 68px;
+  flex: 0 0 68px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #eee8f7;
+}
+
+.level-event-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.level-event-copy {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+}
+
+.level-event-meta {
+  overflow: hidden;
+  color: #83788e;
+  font-size: 0.72rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.level-event-copy strong {
+  display: -webkit-box;
+  overflow: hidden;
+  color: #261d31;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.level-event-arrow {
+  margin-left: auto;
+  color: #7956b2;
+}
+
+.level-empty {
+  min-height: 155px;
+}
+
+.dashboard-news-section {
+  margin-bottom: 48px;
+}
+
+.dashboard-news-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.dashboard-news-card {
+  overflow: hidden;
+  border: 1px solid #eee8f4;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 7px 22px rgba(41, 22, 67, 0.045);
+}
+
+.dashboard-news-art {
+  position: relative;
+  display: flex;
+  height: 150px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 3rem;
+}
+
+.dashboard-news-art::before,
+.dashboard-news-art::after {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  content: "";
+}
+
+.dashboard-news-art::before {
+  top: -105px;
+  left: -45px;
+}
+
+.dashboard-news-art::after {
+  right: -80px;
+  bottom: -130px;
+  width: 230px;
+  height: 230px;
+}
+
+.dashboard-news-art > span {
+  position: absolute;
+  right: 15px;
+  bottom: 8px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+.news-art-one {
+  background: linear-gradient(135deg, #55269b, #9b72dc);
+}
+
+.news-art-two {
+  background: linear-gradient(135deg, #251c36, #7550aa);
+}
+
+.news-art-three {
+  background: linear-gradient(135deg, #7550aa, #b19ae2);
+}
+
+.dashboard-news-empty {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 19px;
+  border: 1px solid #e9e1f1;
+  border-radius: 12px;
+  background: linear-gradient(110deg, #f8f5fc, #fff);
+}
+
+.dashboard-news-icon {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
+  place-items: center;
+  border-radius: 12px;
+  background: #eee5fb;
+  color: #6330b2;
+  font-size: 1.2rem;
+}
+
+.dashboard-news-empty strong {
+  color: #2a2035;
+  font-size: 0.9rem;
+}
+
+.dashboard-news-empty p {
+  margin: 4px 0 0;
+  color: #81788c;
+  font-size: 0.82rem;
+}
+
+.dashboard-news-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: auto;
+  color: #6330b2;
+  font-size: 0.83rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.dashboard-news-link:hover {
+  color: #4b1f8d;
+}
+
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.section-kicker {
+  display: block;
+  margin-bottom: 5px;
+  color: #7956b2;
+  font-size: 0.78rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.section-heading h2,
+.ventra-callout h2 {
+  margin: 0;
+  color: #211a2c;
+  font-size: clamp(1.45rem, 2.8vw, 1.9rem);
+  font-weight: 800;
+  letter-spacing: -0.7px;
+}
+
+.section-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #6330b2;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.section-link:hover {
+  color: #3e177c;
+}
+
+/* Memisahkan pilihan kategori dari rekomendasi event di bawahnya. */
+.category-section {
+  margin-bottom: 42px;
+}
+
+.category-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 11px;
+}
+
+/* Membuat tiap kategori tampil sebagai tautan ringkas yang mudah dipindai. */
+.category-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 13px 9px 9px;
+  border: 1px solid #eee8f7;
+  border-radius: 12px;
+  background: #fff;
+  color: #352b43;
+  font-size: 0.9rem;
+  font-weight: 650;
+  text-decoration: none;
+  transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.category-chip:hover {
+  transform: translateY(-2px);
+  border-color: #c9b2ee;
+  box-shadow: 0 8px 18px rgba(63, 31, 108, 0.08);
+  color: #5423a7;
+}
+
+.category-chip-icon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 9px;
+  background: #f1eafd;
+  color: #7038c1;
+}
+
+.category-arrow {
+  margin-left: 3px;
+  color: #9c8baa;
+  font-size: 0.8rem;
+}
+
+/* Menyediakan jarak sebelum ajakan untuk penyelenggara event. */
+.events-section {
+  margin-bottom: 48px;
+}
+
+/* Menampilkan kartu event dalam grid yang menyesuaikan lebar layar. */
+.event-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* Kartu event mengelompokkan poster dan detail dalam satu tautan. */
+.event-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #eeeaf3;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 5px 16px rgba(41, 22, 67, 0.035);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.event-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(41, 22, 67, 0.11);
+  color: inherit;
+}
+
+/* Menjaga semua poster kartu memiliki tinggi yang konsisten. */
+.event-image-wrap {
+  position: relative;
+  height: 160px;
+  overflow: hidden;
+  background: #eee8f7;
+}
+
+.event-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.event-card:hover .event-image {
+  transform: scale(1.04);
+}
+
+/* Menampilkan kategori event di atas poster agar cepat dikenali. */
+.event-type {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  padding: 5px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.93);
+  color: #5423a7;
+  font-size: 0.72rem;
+  font-weight: 750;
+}
+
+.event-image-arrow {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  width: 31px;
+  height: 31px;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: #57259f;
+  opacity: 0;
+  transform: translate(-3px, 3px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.event-card:hover .event-image-arrow {
+  opacity: 1;
+  transform: translate(0);
+}
+
+/* Mengatur hirarki informasi di bawah poster event. */
+.event-card-body {
+  padding: 13px 14px 14px;
+}
+
+/* Menyajikan tingkat dan tanggal event sebagai informasi pendukung. */
+.event-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 12px;
+  margin-bottom: 9px;
+  color: #81788c;
+  font-size: 0.72rem;
+}
+
+.event-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.event-meta i {
+  color: #7956b2;
+}
+
+.event-card h3 {
+  display: -webkit-box;
+  min-height: 46px;
+  overflow: hidden;
+  margin: 0 0 6px;
+  color: #231b2d;
+  font-size: 1rem;
+  font-weight: 750;
+  line-height: 1.4;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.event-description {
+  display: -webkit-box;
+  min-height: 38px;
+  overflow: hidden;
+  margin: 0;
+  color: #81788c;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* Memisahkan harga pendaftaran dari deskripsi event. */
+.event-card-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #f0edf4;
+}
+
+.event-price-label {
+  color: #938b9b;
+  font-size: 0.72rem;
+}
+
+.event-card-footer strong {
+  color: #2e1d46;
+  font-size: 0.96rem;
+  font-weight: 800;
+}
+
+/* Memberi pesan yang jelas ketika belum ada event untuk ditampilkan. */
+.empty-events {
+  display: grid;
+  min-height: 220px;
+  justify-items: center;
+  align-content: center;
+  padding: 25px;
+  border: 1px dashed #d9cce9;
+  border-radius: 16px;
+  background: #fff;
+  text-align: center;
+}
+
+.empty-events-icon {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 12px;
+  place-items: center;
+  border-radius: 16px;
+  background: #f2eafd;
+  color: #713cc0;
+  font-size: 1.4rem;
+}
+
+.empty-events h3 {
+  margin: 0 0 5px;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.empty-events p {
+  max-width: 400px;
+  margin: 0;
+  color: #81788c;
+  font-size: 0.9rem;
+}
+
+/* Panel ajakan khusus penyelenggara untuk mempublikasikan event. */
+.ventra-callout {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  padding: 23px 26px;
+  border: 1px solid #e8e1f1;
+  border-radius: 10px;
+  background: #f5f2fa;
+}
+
+.callout-icon {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  flex: 0 0 52px;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--ungu);
+  color: #fff;
+  font-size: 1.4rem;
+}
+
+.ventra-callout .section-kicker {
+  margin-bottom: 3px;
+}
+
+.ventra-callout h2 {
+  font-size: 1.25rem;
+}
+
+.ventra-callout p {
+  margin: 4px 0 0;
+  color: #766b84;
+  font-size: 0.88rem;
+}
+
+/* Tombol menuju alur pembuatan event. */
+.callout-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  padding: 11px 15px;
+  border-radius: 9px;
+  background: #713cc0;
+  color: #fff;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.callout-link:hover {
+  background: #57259f;
+  color: #fff;
+}
+
+/* Footer ringkas dengan identitas dan tagline Ventra. */
+.ventra-footer {
+  padding: 18px 0;
+  border-top: 1px solid #eee8f4;
+  background: #fff;
+  color: #81788c;
+  font-size: 0.82rem;
+}
+
+.ventra-footer .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #211a2c;
+  font-size: 1.15rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.footer-mark {
+  display: grid;
+  width: 25px;
+  height: 29px;
+  place-items: center;
+  clip-path: polygon(0 8%, 12% 8%, 15% 0, 85% 0, 88% 8%, 100% 8%, 100% 92%, 88% 92%, 85% 100%, 15% 100%, 12% 92%, 0 92%);
+  background: var(--ungu);
+  color: #17121e;
+  font-weight: 900;
+}
+
+.footer-star {
+  margin-left: -5px;
+  color: #f7bd4b;
+  font-size: 0.75rem;
+  align-self: flex-start;
+}
+
+@media (max-width: 991.98px) {
+  /* Merapatkan grid kategori dan kartu untuk tablet. */
+  .event-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767.98px) {
+  /* Mengurangi jarak konten dan membungkus callout pada layar sedang. */
+  .ventra-content {
+    padding-top: 34px;
+  }
+
+  .level-event-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-news-empty {
+    flex-wrap: wrap;
+  }
+
+  .dashboard-news-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-news-link {
+    margin-left: 61px;
+  }
+
+  .ventra-callout {
+    flex-wrap: wrap;
+    padding: 19px;
+  }
+
+  .callout-link {
+    margin-left: 69px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  /* Mengubah kartu event menjadi baris ringkas pada ponsel. */
+  .dashboard-news-empty {
+    align-items: flex-start;
+  }
+
+  .dashboard-news-link {
+    margin-left: 61px;
+  }
+
+  .event-grid {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .event-card {
+    display: grid;
+    grid-template-columns: 38% minmax(0, 1fr);
+  }
+
+  .event-image-wrap {
+    height: 100%;
+    min-height: 190px;
+  }
+
+  .event-card-body {
+    padding: 11px;
+  }
+
+  .event-card h3 {
+    min-height: unset;
+    font-size: 0.92rem;
+  }
+
+  .event-description {
+    min-height: unset;
+    font-size: 0.76rem;
+  }
+
+  .event-card-footer {
+    margin-top: 8px;
+    padding-top: 7px;
+  }
+
+  .section-heading {
+    align-items: start;
+  }
+
+  .section-heading h2 {
+    font-size: 1.4rem;
+  }
+
+  .section-link {
+    margin-top: 16px;
+    font-size: 0.8rem;
+  }
+
+  .ventra-footer .container {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .ventra-callout {
+    align-items: flex-start;
+  }
+
+  .ventra-callout h2 {
+    font-size: 1.05rem;
+  }
+
+  .callout-link {
+    margin-left: 0;
+  }
+}

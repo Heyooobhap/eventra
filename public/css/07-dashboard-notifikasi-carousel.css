@@ -1,0 +1,773 @@
+.ventra-carousel {
+  position: relative;
+  overflow: hidden;
+  background: var(--hitam);
+  color: #fff;
+}
+
+/* Membatasi lebar isi carousel agar sejajar dengan konten dashboard. */
+.carousel-shell {
+  position: relative;
+  z-index: 1;
+  padding-top: 15px;
+  padding-bottom: 14px;
+}
+
+.carousel-shell.container {
+  max-width: 1440px;
+}
+
+.featured-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(270px, 0.8fr);
+  align-items: stretch;
+  gap: 18px;
+}
+
+.featured-carousel {
+  position: relative;
+  min-width: 0;
+}
+
+.carousel-choice,
+.mini-carousel-choice {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.carousel-topline {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.carousel-topline {
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.carousel-stage {
+  position: relative;
+  overflow: hidden;
+  margin-top: 11px;
+}
+
+/* Menggeser tiga slide banner secara horizontal dengan transisi halus. */
+.carousel-track {
+  display: flex;
+  width: 100%;
+  transform: translateX(-100%);
+  transition: transform 0.75s cubic-bezier(0.22, 0.68, 0.25, 1);
+  will-change: transform;
+}
+
+.carousel-slide {
+  visibility: visible;
+}
+
+.carousel-slide {
+  position: relative;
+  display: flex;
+  flex: 0 0 100%;
+  min-width: 0;
+  min-height: 350px;
+  align-items: flex-end;
+  overflow: hidden;
+  padding: 38px 44px;
+  background: #30243c;
+  color: #fff;
+  text-decoration: none;
+}
+
+.carousel-slide:hover {
+  color: #fff;
+}
+
+/* Poster event memenuhi area banner tanpa lapisan gelap tambahan. */
+.carousel-banner-image,
+.carousel-placeholder-art,
+.carousel-banner-shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.carousel-banner-image {
+  object-fit: cover;
+  object-position: center 42%;
+  transition: transform 1.1s ease;
+}
+
+.carousel-slide:hover .carousel-banner-image {
+  transform: scale(1.025);
+}
+
+.carousel-slide .carousel-banner-shade {
+  background: transparent;
+}
+
+.featured-event-panel {
+  display: block;
+  min-width: 0;
+  min-height: 350px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  background: #fff;
+  color: #261d31;
+}
+
+.featured-event-track {
+  display: flex;
+  width: 100%;
+  min-height: inherit;
+  transform: translateX(-100%);
+  transition: transform 0.75s cubic-bezier(0.22, 0.68, 0.25, 1);
+  will-change: transform;
+}
+
+.featured-event-info {
+  display: flex;
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 0;
+  min-height: 350px;
+  box-sizing: border-box;
+  flex-direction: column;
+  padding: 24px;
+}
+
+.featured-event-kicker,
+.featured-event-category {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #7956b2;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.featured-event-category {
+  align-self: flex-start;
+  margin-top: 17px;
+  padding: 6px 9px;
+  border-radius: 999px;
+  background: #f2ebff;
+  font-size: 0.68rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.featured-event-info h2 {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 13px 0 8px;
+  color: #211a2c;
+  font-size: clamp(1.2rem, 2vw, 1.65rem);
+  font-weight: 800;
+  line-height: 1.2;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.featured-event-info p {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  color: #766b84;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+}
+
+.featured-event-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 16px;
+  color: #81788c;
+  font-size: 0.76rem;
+}
+
+.featured-event-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.featured-event-meta i {
+  color: #7956b2;
+}
+
+.featured-event-meta strong {
+  color: #5423a7;
+  font-size: 0.9rem;
+}
+
+.featured-event-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  margin-top: 14px;
+  color: #6330b2;
+  font-size: 0.83rem;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.featured-event-link:hover {
+  color: #3e177c;
+}
+
+.featured-empty {
+  padding: 90px 20px;
+  color: rgba(255, 255, 255, 0.78);
+  text-align: center;
+}
+
+.featured-empty a {
+  color: #fff;
+  font-weight: 700;
+}
+
+/* Menjaga judul, deskripsi, metadata, dan tautan tetap rapi di atas banner. */
+.carousel-copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: min(660px, 72%);
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.carousel-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #e5dcf4;
+  font-size: 0.69rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+
+.carousel-kicker > span {
+  color: #c9adff;
+}
+
+.carousel-title {
+  display: -webkit-box;
+  max-width: 680px;
+  overflow: hidden;
+  margin-top: 16px;
+  color: #fff;
+  font-size: clamp(2.15rem, 4.4vw, 4.25rem);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.carousel-description {
+  display: -webkit-box;
+  max-width: 530px;
+  overflow: hidden;
+  margin-top: 13px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.95rem;
+  line-height: 1.55;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.carousel-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px 18px;
+  margin-top: 16px;
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 0.78rem;
+}
+
+.carousel-details span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.carousel-details i {
+  color: #d5c1ff;
+}
+
+.carousel-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 21px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.65);
+  color: #fff;
+  font-size: 0.84rem;
+  font-weight: 700;
+  transition: gap 0.2s ease, color 0.2s ease;
+}
+
+.carousel-slide:hover .carousel-cta {
+  gap: 17px;
+  color: #e0d1ff;
+}
+
+/* Nomor slide menjadi penanda editorial di sudut banner. */
+.carousel-banner-index {
+  position: absolute;
+  z-index: 1;
+  right: 28px;
+  bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.carousel-banner-index > span {
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.carousel-banner-index strong {
+  margin-top: 3px;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 2.8rem;
+  font-weight: 800;
+  letter-spacing: -0.07em;
+  line-height: 1;
+}
+
+/* Ilustrasi pengganti saat slot carousel belum memiliki poster event. */
+.carousel-placeholder-art {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.carousel-placeholder-1 .carousel-placeholder-art {
+  background:
+    radial-gradient(ellipse at 82% 18%, rgba(255, 255, 255, 0.32), transparent 27%),
+    linear-gradient(120deg, #211631, #7c3aed 72%, #a78bfa);
+}
+
+.carousel-placeholder-2 .carousel-placeholder-art {
+  background:
+    radial-gradient(ellipse at 75% 22%, rgba(255, 255, 255, 0.8), transparent 24%),
+    linear-gradient(120deg, #392451, #a78bfa 67%, #e9e1fa);
+}
+
+.carousel-placeholder-3 .carousel-placeholder-art {
+  background:
+    radial-gradient(ellipse at 83% 18%, rgba(167, 139, 250, 0.32), transparent 25%),
+    linear-gradient(120deg, #171717, #38245c 68%, #7c3aed);
+}
+
+.placeholder-outline {
+  position: absolute;
+  top: -55%;
+  right: -3%;
+  width: min(54vw, 580px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 50%;
+}
+
+.placeholder-outline::before,
+.placeholder-outline::after {
+  position: absolute;
+  inset: 9%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: inherit;
+  content: "";
+}
+
+.placeholder-outline::after {
+  inset: 20%;
+}
+
+.placeholder-word {
+  position: absolute;
+  right: 8%;
+  bottom: 8%;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: clamp(3.5rem, 9vw, 8rem);
+  font-weight: 900;
+  letter-spacing: -0.1em;
+  line-height: 0.75;
+  text-align: right;
+  transform: rotate(-8deg);
+}
+
+.placeholder-word strong {
+  font-size: 1.5em;
+}
+
+.placeholder-caption {
+  position: absolute;
+  right: 9%;
+  bottom: 5%;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+/* Panah tampil di atas gambar hanya saat carousel diarahkan atau difokuskan. */
+.carousel-control-states,
+.mini-carousel-control-states {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  display: none;
+  pointer-events: none;
+}
+
+.carousel-stage:hover .carousel-control-states,
+.carousel-stage:focus-within .carousel-control-states,
+.mini-carousel-window:hover .mini-carousel-control-states,
+.mini-carousel-window:focus-within .mini-carousel-control-states,
+.carousel-choice:focus-visible ~ .carousel-stage .carousel-control-states,
+.mini-carousel-choice:focus-visible ~ .mini-carousel-window .mini-carousel-control-states {
+  display: block;
+}
+
+.carousel-control-state,
+.mini-carousel-control-state {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.carousel-control-state.is-active,
+.mini-carousel-control-state.is-active {
+  visibility: visible;
+}
+
+.carousel-arrow,
+.mini-carousel-arrow {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  border-radius: 50%;
+  background: rgba(27, 21, 36, 0.55);
+  color: #fff;
+  font-size: 1rem;
+  backdrop-filter: blur(5px);
+  transition: background 0.15s ease, transform 0.15s ease;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.carousel-arrow:hover,
+.mini-carousel-arrow:hover,
+.carousel-arrow:focus-visible,
+.mini-carousel-arrow:focus-visible {
+  background: rgba(27, 21, 36, 0.88);
+  color: #fff;
+  transform: scale(1.06);
+}
+
+.carousel-bottom-rule {
+  height: 3px;
+  background: linear-gradient(90deg, var(--ungu) 0 68%, var(--lavender) 68% 100%);
+}
+
+.mini-carousel-window {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.mini-carousel-track {
+  display: flex;
+  transform: translateX(-100%);
+  transition: transform 0.55s cubic-bezier(0.22, 0.68, 0.25, 1);
+  will-change: transform;
+}
+
+.mini-event-slide {
+  position: relative;
+  display: flex;
+  flex: 0 0 100%;
+  min-height: 205px;
+  align-items: flex-end;
+  overflow: hidden;
+  padding: 22px 26px;
+  background: linear-gradient(120deg, #33234b, #7448a9);
+  color: #fff;
+  text-decoration: none;
+  visibility: visible;
+}
+
+.mini-event-slide:hover {
+  color: #fff;
+}
+
+.mini-event-slide::after {
+  position: absolute;
+  top: -95px;
+  right: -35px;
+  width: 250px;
+  height: 250px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 50%;
+  content: "";
+}
+
+.mini-event-image,
+.mini-event-shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.mini-event-image {
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+.mini-event-shade {
+  background: transparent;
+}
+
+.mini-event-copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: min(660px, 80%);
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.mini-event-copy > strong {
+  display: -webkit-box;
+  max-width: 620px;
+  overflow: hidden;
+  margin-top: 9px;
+  color: #fff;
+  font-size: clamp(1.25rem, 2.7vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.mini-event-empty {
+  align-items: center;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(255, 255, 255, 0.17), transparent 25%),
+    linear-gradient(120deg, #33234b, #7448a9);
+}
+
+.mini-event-empty .mini-event-copy {
+  width: auto;
+  align-items: center;
+  text-align: center;
+}
+
+.mini-event-empty .mini-event-copy > strong {
+  margin-top: 0;
+}
+
+.carousel-track.is-resetting,
+.featured-event-track.is-resetting,
+.mini-carousel-track.is-resetting {
+  transition: none;
+}
+
+@media (max-width: 575.98px) {
+  .carousel-slide {
+    min-height: 310px;
+    padding: 24px 20px;
+  }
+}
+
+@media (max-width: 900px) {
+  /* Mengurangi padding panel dan banner pada viewport menengah. */
+  .register-shell {
+    grid-template-columns: minmax(0, 0.8fr) minmax(390px, 1.2fr);
+  }
+
+  .register-story {
+    padding: 32px;
+  }
+
+  .carousel-slide {
+    min-height: 320px;
+    padding: 32px;
+  }
+
+  .featured-layout {
+    grid-template-columns: minmax(0, 1.3fr) minmax(240px, 0.9fr);
+    gap: 12px;
+  }
+
+  .featured-event-panel {
+    min-height: 320px;
+  }
+
+  .featured-event-info {
+    min-height: 320px;
+    padding: 18px;
+  }
+
+  .featured-event-info p {
+    -webkit-line-clamp: 4;
+  }
+}
+
+@media (max-width: 680px) {
+  /* Menyederhanakan tampilan autentikasi dan banner pada ponsel. */
+  .register-shell {
+    display: block;
+  }
+
+  .register-story {
+    min-height: 310px;
+    padding: 24px;
+  }
+
+  .register-story-copy {
+    padding: 35px 0 25px;
+  }
+
+  .register-story-copy h1 {
+    margin: 13px 0 9px;
+    font-size: 2.45rem;
+  }
+
+  .register-story-copy p {
+    max-width: 350px;
+    font-size: 0.88rem;
+  }
+
+  .register-story-note,
+  .register-side-caption {
+    display: none;
+  }
+
+  .register-form-panel {
+    min-height: calc(100vh - 310px);
+    padding: 36px 24px 24px;
+  }
+
+  .register-copyright {
+    margin-top: 30px;
+  }
+
+  .carousel-shell {
+    padding-top: 17px;
+  }
+
+  .featured-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .featured-event-panel {
+    min-height: 0;
+  }
+
+  .featured-event-info {
+    min-height: 235px;
+    padding: 19px;
+  }
+
+  .carousel-topline {
+    font-size: 0.56rem;
+  }
+
+  .carousel-stage {
+    min-height: 0;
+    margin-top: 10px;
+  }
+
+  .carousel-slide {
+    min-height: 310px;
+    padding: 24px 20px;
+  }
+
+  .carousel-copy {
+    width: 100%;
+    max-width: 82%;
+    padding: 0;
+  }
+
+  .carousel-title {
+    margin-top: 12px;
+    font-size: 2.25rem;
+  }
+
+  .carousel-description {
+    margin-top: 9px;
+    font-size: 0.84rem;
+  }
+
+  .carousel-details {
+    margin-top: 10px;
+    font-size: 0.72rem;
+  }
+
+  .carousel-cta {
+    margin-top: 12px;
+    font-size: 0.78rem;
+  }
+
+  .carousel-banner-index {
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .carousel-banner-index > span {
+    display: none;
+  }
+
+  .carousel-banner-index strong {
+    font-size: 1.8rem;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Menghormati preferensi aksesibilitas untuk mengurangi animasi. */
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+}
