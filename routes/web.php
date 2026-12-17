@@ -8,7 +8,6 @@ use Illuminate\Validation\Rule;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\PembayaranBerhasil;
-use App\Models\AkunUser;
 
 //====== BAGIAN KONEKSI YA ========
 
@@ -23,15 +22,15 @@ Route::get('/', function () {
     ->distinct()
     ->get();
 
+    $tingkat= DB::table('daftar_event')
+    ->select('tingkat')
+    ->distinct()
+    ->get();
+
     $berita = DB::table('berita')
     ->where('status_berita', 'publikasi')
     ->orderBy('tanggal_publikasi', 'desc')
     ->limit(3)
-    ->get();
-
-    $tingkat= DB::table('daftar_event')
-    ->select('tingkat')
-    ->distinct()
     ->get();
 
     $eventSedangTren = DB::table('daftar_event')
@@ -528,8 +527,68 @@ Route::post('/edit_profile', function (Request $request) {
 Route::post('/delete_profile', function (Request $request) {
 
     
-    AkunUser::where('id_user', session('user_id'))
-    ->delete();
+    $userId = session('user_id');
+    if (!$userId) {
+        return redirect('login');
+    }
+
+    $accountDeleted = DB::transaction(function () use ($userId) {
+        $events = DB::table('daftar_event')
+            ->where('id_user', $userId)
+            ->lockForUpdate()
+            ->get(['id_event', 'status']);
+
+        if ($events->contains('status', 'aktif')) {
+            return false;
+        }
+
+        $eventIds = $events->pluck('id_event');
+
+        $participantQuery = DB::table('peserta')->where('id_user', $userId);
+        $ticketQuery = DB::table('tiket')->where('id_user', $userId);
+
+        if ($eventIds->isNotEmpty()) {
+            $participantQuery->orWhereIn('id_event', $eventIds);
+            $ticketQuery->orWhereIn('id_event', $eventIds);
+        }
+
+        $participantIds = $participantQuery->pluck('id_peserta');
+        $ticketIds = $ticketQuery->pluck('id_tiket');
+
+        $paymentQuery = DB::table('pembayaran')->where('id_user', $userId);
+        if ($participantIds->isNotEmpty()) {
+            $paymentQuery->orWhereIn('id_peserta', $participantIds);
+        }
+        if ($ticketIds->isNotEmpty()) {
+            $paymentQuery->orWhereIn('id_tiket', $ticketIds);
+        }
+        $paymentQuery->delete();
+
+        $participantDeleteQuery = DB::table('peserta')->where('id_user', $userId);
+        $ticketDeleteQuery = DB::table('tiket')->where('id_user', $userId);
+        if ($eventIds->isNotEmpty()) {
+            $participantDeleteQuery->orWhereIn('id_event', $eventIds);
+            $ticketDeleteQuery->orWhereIn('id_event', $eventIds);
+            DB::table('rekomendasi')->whereIn('id_event', $eventIds)->delete();
+        }
+        $participantDeleteQuery->delete();
+        $ticketDeleteQuery->delete();
+
+        if ($eventIds->isNotEmpty()) {
+            DB::table('daftar_event')->whereIn('id_event', $eventIds)->delete();
+        }
+
+        DB::table('akun_user')->where('id_user', $userId)->delete();
+
+        return true;
+    });
+
+    if (!$accountDeleted) {
+        return redirect('/profile')->with(
+            'delete_account_error',
+            'Akun tidak bisa dihapus karena masih memiliki event aktif. Nonaktifkan atau selesaikan event tersebut terlebih dahulu.'
+        );
+    }
 
     session()->flush();
     return redirect('login');
@@ -539,16 +598,26 @@ Route::post('/delete_profile', function (Request $request) {
 
 Route::get('/events', function (Request $request) {
 
-    if($request->kategori){
-        $event=DB::table('daftar_event')
-    ->where('jenis_event', $request->kategori)
-    ->where('status', 'aktif')
-    ->get();
-    }else {
-    $event = DB::table('daftar_event')
-    ->where('status', 'aktif')
-    ->get();
+    $query = DB::table('daftar_event')
+        ->where('status', 'aktif');
+
+    if ($request->kategori) {
+        $query->where('jenis_event', $request->kategori);
     }
+
+    if ($request->tingkat) {
+        $query->where('tingkat', $request->tingkat);
+    }
+
+    if ($request->search) {
+        $query->where('nama_event', 'like', '%' . $request->search . '%');
+    }
+
+    $event = $query->get();
+
+    $user = DB::table('akun_user')
+        ->where('id_user', session('user_id'))
+        ->first();
 
     $kategori = DB::table('daftar_event')
     ->select('jenis_event')
@@ -562,7 +631,7 @@ Route::get('/events', function (Request $request) {
     ->distinct()
     ->get();
 
-    return view('tampilan/events', compact('event','kategori','tingkat'));
+    return view('tampilan/events', compact('user','event','kategori','tingkat'));
 
     });
 
@@ -590,6 +659,10 @@ Route::get('/event/{id}', function (Request $request, $id) {
     ->get();
     }
 
+    $user = DB::table('akun_user')
+        ->where('id_user', session('user_id'))
+        ->first();
+
     $kategori = DB::table('daftar_event')
     ->select('jenis_event')
     ->distinct()
@@ -601,7 +674,7 @@ Route::get('/event/{id}', function (Request $request, $id) {
     ->distinct()
     ->get();
 
-    return view('tampilan/event_saya', compact('event','kategori','tingkat'));
+    return view('tampilan/event_saya', compact('user','event','kategori','tingkat'));
 
     });
 
@@ -763,12 +836,43 @@ Route::get('/edit_event_berhasil/{id}', function ($id) {
 
 Route::post('/delete_event/{id}', function (Request $request,$id) {
 
-    DB::table('daftar_event')
-    ->where('id_event', $id)
-    ->delete();
+    if (!session('user_id')) {
+        return redirect('login');
+    }
 
-    return redirect('events');
-    });
+    $event = DB::table('daftar_event')
+        ->where('id_event', $id)
+        ->first();
+
+    if (!$event) {
+        return back()->withErrors(['Event tidak ditemukan!']);
+    }
+
+    if ((int) session('user_id') !== (int) $event->id_user) {
+        abort(403);
+    }
+
+    if ($event->status === 'aktif') {
+        $deleteBlockMessage = 'Event yang masih aktif tidak bisa dihapus.';
+    } elseif (
+        DB::table('peserta')->where('id_event', $id)->exists()
+        || DB::table('tiket')->where('id_event', $id)->exists()
+    ) {
+        $deleteBlockMessage = 'Event tidak bisa dihapus karena sudah ada pendaftarnya.';
+    } else {
+    DB::table('daftar_event')
+        ->where('id_event', $id)
+        ->delete();
+
+    return redirect('/events')
+        ->with('success', 'Event berhasil dihapus!');
+    }
+
+    if ($deleteBlockMessage) {
+        return redirect('/delete_event/' . $id)
+            ->with('delete_event_error', $deleteBlockMessage);
+    }
+});
 
 Route::get('/delete_event/{id}', function ($id) {
 
@@ -782,7 +886,18 @@ Route::get('/delete_event/{id}', function ($id) {
 
     if(session('user_id') == $event->id_user){
 
-    return view('event/delete',compact('event'));
+    if ($event->status === 'aktif') {
+        $deleteBlockMessage = 'Event yang masih aktif tidak bisa dihapus.';
+    } elseif (
+        DB::table('peserta')->where('id_event', $id)->exists()
+        || DB::table('tiket')->where('id_event', $id)->exists()
+    ) {
+        $deleteBlockMessage = 'Event tidak bisa dihapus karena sudah ada pendaftarnya.';
+    } else {
+        $deleteBlockMessage = null;
+    }
+
+    return view('event/delete', compact('event', 'deleteBlockMessage'));
     }else {
         return back()->withErrors(['Delete Gagal!']);
     }
@@ -1033,10 +1148,12 @@ Route::get('/riwayat_tiket/{id}', function ($id) {
 
     $peserta = DB::table('peserta')
     ->join('daftar_event', 'peserta.id_event', '=', 'daftar_event.id_event')
+    ->join('akun_user', 'peserta.id_user', '=', 'akun_user.id_user')
     ->leftJoin('pembayaran', 'peserta.id_peserta', '=', 'pembayaran.id_peserta')
     ->where('peserta.id_user', session('user_id'))
     ->select(
         'peserta.*',
+        'akun_user.nama as nama_peserta',
         'daftar_event.nama_event',
         'daftar_event.tanggal_event',
         'daftar_event.harga',
@@ -1323,6 +1440,20 @@ Route::prefix('admin/berita')->group(function () {
     })->name('admin.berita.destroy');
 
     });
+
+Route::get('/berita/{id}', function ($id) {
+    $berita = DB::table('berita')
+       ->where('id_berita', $id)
+       ->where('status_berita', 'publikasi')
+       ->first();
+
+
+    abort_if(!$berita, 404);
+
+
+    return view('tampilan.detail_berita', compact('berita'));
+    })->whereNumber('id');
+
 
 Route::get('/cek-midtrans', function(){
 

@@ -33,6 +33,8 @@
     @endforelse
 
     </section>
+
+    @include('tampilan.footer')
     
 </body>
 </html>

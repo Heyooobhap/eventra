@@ -70,12 +70,24 @@
     </ul>
 </div>
 
-      <form class="search-box d-flex align-items-center flex-grow-1 px-2 my-3 my-lg-0" role="search">
-        <input class="form-control" type="search" placeholder="" aria-label="Cari ">
-        <button class="btn" type="submit" aria-label="Cari">
-          <i class="bi bi-search fs-5"></i>
-        </button>
-      </form>
+      
+        <form action="/events" method="GET"
+            class="search-box d-flex align-items-center flex-grow-1 px-2 my-3 my-lg-0"
+            role="search">
+
+            <input
+                class="form-control"
+                type="search"
+                name="search"
+                value="{{ request('search') }}"
+                placeholder="Cari event..."
+                aria-label="Cari event">
+
+            <button class="btn" type="submit" aria-label="Cari">
+                <i class="bi bi-search fs-5"></i>
+            </button>
+        </form>
+
       
       <ul class="navbar-nav ms-lg-4">
         <li class="nav-item dropdown">
@@ -98,7 +110,7 @@
         </div>
 
     <a class="account-item" href="/event/{{session('user_id')}}">
-        <i class="bi bi-ticket-perforated"></i><span>Event Saya</span>
+        <i class="bi bi-calendar2-check"></i><span>Event Saya</span>
         <i class="bi bi-chevron-right chevron"></i>
     </a>
 

@@ -1,0 +1,87 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: #24202b;
+}
+
+.delete-event-page {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: #f7f5fa;
+}
+
+.delete-event-card,
+.delete-event-notice {
+    width: min(100%, 440px);
+    padding: 32px;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 16px 48px rgba(32, 20, 48, 0.16);
+    text-align: center;
+}
+
+.delete-event-notice-icon {
+    display: grid;
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 16px;
+    place-items: center;
+    border-radius: 50%;
+    background: #fff1e8;
+    color: #b54708;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.delete-event-card h1,
+.delete-event-notice h1 {
+    margin: 0 0 12px;
+    font-size: 1.35rem;
+}
+
+.delete-event-card p,
+.delete-event-notice p {
+    margin: 0 0 24px;
+    color: #665f6e;
+    line-height: 1.6;
+}
+
+.delete-event-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.delete-event-button {
+    display: inline-block;
+    padding: 11px 18px;
+    border: 0;
+    border-radius: 8px;
+    background: #6330b2;
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.delete-event-button-secondary {
+    background: #eeeaf4;
+    color: #3e3548;
+}
+
+.delete-event-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: rgba(25, 19, 32, 0.58);
+}

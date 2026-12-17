@@ -353,6 +353,43 @@
   backdrop-filter: blur(3px);
 }
 
+.profile-delete-error-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(31, 23, 42, 0.56);
+  backdrop-filter: blur(3px);
+}
+
+.profile-delete-error-dialog {
+  width: min(100%, 460px);
+  padding: clamp(28px, 7vw, 48px);
+  border: 1px solid #eae3f2;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 18px 50px rgba(48, 25, 82, 0.16);
+  color: #241a31;
+  text-align: center;
+}
+
+.profile-delete-error-dialog h2 {
+  margin: 9px 0 8px;
+  color: #251b32;
+  font-size: clamp(1.45rem, 4vw, 1.9rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+}
+
+.profile-delete-error-dialog p {
+  margin: 0 auto 22px;
+  color: #81788c;
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
 .profile-delete-dialog-icon {
   display: grid;
   width: 62px;

@@ -18,6 +18,17 @@
             ? date('d/m/Y', strtotime($profile->tanggal_lahir))
             : null;
     @endphp
+    @if (session('delete_account_error'))
+        <div class="profile-delete-error-backdrop">
+            <section class="profile-delete-error-dialog" role="alertdialog" aria-modal="true" aria-labelledby="delete-account-error-title">
+                <span class="profile-delete-dialog-icon"><i class="bi bi-exclamation-triangle"></i></span>
+                <span class="profile-kicker">VENTRA / AKUN</span>
+                <h2 id="delete-account-error-title">Akun tidak bisa dihapus</h2>
+                <p>{{ session('delete_account_error') }}</p>
+                <a class="profile-secondary-button" href="/profile">Mengerti</a>
+            </section>
+        </div>
+    @endif
     <header class="profile-topbar">
         <a class="profile-brand" href="/dashboard">
             <span class="profile-brand-mark">E</span>

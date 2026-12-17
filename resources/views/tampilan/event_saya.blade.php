@@ -253,6 +253,8 @@
 
     </main>
 
+    @include('tampilan.footer')
+
 </body>
 
 </html>

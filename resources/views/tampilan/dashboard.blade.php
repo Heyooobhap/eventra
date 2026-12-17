@@ -239,17 +239,12 @@
                             </div>
 
                         </article>
-                        
                     @endforeach
                 </div>
             </section>
         </section>
     </main>
-    <footer class="ventra-footer">
-        <div class="container">
-            <a href="/dashboard" class="footer-brand"><span class="footer-mark">E</span> Ventra<span class="footer-star">★</span></a>
-        </div>
-    </footer>
+    @include('tampilan.footer')
     <script src="{{ asset('js/dashboard-carousel.js') }}" defer></script>
 </body>
 </html>
