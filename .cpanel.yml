@@ -1,5 +1,5 @@
 ---
 deployment:
   tasks:
-    - /usr/bin/rsync -a --exclude='.git' --exclude='.env' --exclude='vendor' --exclude='storage' --exclude='public' ./ /home/eventra/eventra/Project_PBP/
-    - /usr/bin/rsync -a --exclude='index.php' public/ /home/eventra/public_html/
+    - /bin/bash -c 'shopt -s dotglob nullglob; for file in *; do case "$file" in .git|.env|vendor|node_modules|storage|public|.cpanel.yml) continue;; esac; cp -a "$file" /home/eventra/eventra/Project_PBP/ || exit 1; done'
+    - /bin/bash -c 'shopt -s dotglob nullglob; for file in public/*; do case "$file" in public/index.php|public/storage) continue;; esac; cp -a "$file" /home/eventra/public_html/ || exit 1; done' 
