@@ -1,5 +1,7 @@
+
 ---
 deployment:
   tasks:
     - /bin/bash -c 'shopt -s dotglob nullglob; for file in *; do case "$file" in .git|.env|vendor|node_modules|storage|.cpanel.yml) continue;; esac; cp -a "$file" /home/eventra/eventra/Project_PBP/ || exit 1; done'
-    - /bin/bash -c 'shopt -s dotglob nullglob; for file in public/*; do case "$file" in public/index.php|public/storage) continue;; esac; cp -a "$file" /home/eventra/public_html/ || exit 1; done'
+    - /bin/bash -c 'mkdir -p /home/eventra/public_html/css && cp -a public/css/. /home/eventra/public_html/css/ || exit 1'
+    - /bin/bash -c 'for file in public/*; do case "$file" in public/index.php|public/storage|public/css) continue;; esac; cp -a "$file" /home/eventra/public_html/ || exit 1; done'
