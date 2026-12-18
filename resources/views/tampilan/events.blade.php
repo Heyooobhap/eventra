@@ -32,7 +32,7 @@
                 <a href="/events"
                     class="tingkat-event-item {{ request('tingkat') ? '' : 'aktif' }}">
 
-                    <span class="tingkat-event-icon">🎫</span>
+                    <span class="tingkat-event-icon">🌐</span>
                     <span>Semua Tingkat</span>
                 </a>
 
@@ -41,11 +41,11 @@
                 $namatingkat = strtolower($t->tingkat);
 
                 $icontingkat = match(true) {
-                str_contains($namatingkat, 'internasional') => '🎓',
-                str_contains($namatingkat, 'nasional') => '⚽',
-                str_contains($namatingkat, 'daerah') => '✨',
-                str_contains($namatingkat, 'kampus') => '💼',
-                default => '✨'
+                str_contains($namatingkat, 'internasional') => '🌎',
+                str_contains($namatingkat, 'nasional') => '🏆 ',
+                str_contains($namatingkat, 'daerah') => '🏙️',
+                str_contains($namatingkat, 'kampus') => '🎓',
+                default => '🌐'
                 };
                 @endphp
 

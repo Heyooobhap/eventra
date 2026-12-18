@@ -15,8 +15,8 @@
 
     <main class="detail-event-container">
 
-        <a href="/events" class="detail-back">
-            <span>←</span> Kembali ke Temukan Event
+        <a href="/admin/control-event" class="detail-back">
+            <span>←</span> Kembali ke control event
         </a>
 
         <section class="detail-event-hero">

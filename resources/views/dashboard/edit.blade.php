@@ -9,6 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/00-variables.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/01-navbar.css') }}">
     <link rel="stylesheet" href="{{ asset('css/09-profile.css') }}">
 </head>
 <body class="ventra-profile-page">

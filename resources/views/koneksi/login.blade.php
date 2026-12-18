@@ -14,7 +14,7 @@
 <body class="ventra-login-page">
     <main class="register-shell">
         <section class="register-story login-story">
-            <a href="/dashboard" class="register-brand" aria-label="Eventra">
+            <a class="register-brand" aria-label="Eventra">
                 <span class="register-wordmark">Eventra<span>.</span></span>
             </a>
             <div class="register-story-copy">

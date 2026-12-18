@@ -13,6 +13,11 @@ use Illuminate\Support\Facades\Storage;
 //====== BAGIAN KONEKSI YA ========
 
 Route::get('/', function () {
+
+    if (session('admin_id')) {
+        return redirect('/admin/dashboard');
+    }
+
     $rekomendasi = DB::table('daftar_event')
     ->orderBy('id_event', 'desc')
     ->where('is_rekomendasi',1)
@@ -22,11 +27,13 @@ Route::get('/', function () {
 
     $kategori = DB::table('daftar_event')
     ->select('jenis_event')
+    ->where('status', 'aktif')
     ->distinct()
     ->get();
 
     $tingkat= DB::table('daftar_event')
     ->select('tingkat')
+    ->where('status', 'aktif')
     ->distinct()
     ->get();
 
@@ -38,29 +45,34 @@ Route::get('/', function () {
 
     $eventSedangTren = DB::table('daftar_event')
         ->orderBy('id_event', 'desc')
+        ->where('status', 'aktif')
         ->limit(8)
         ->get();
 
     $eventInternasional = DB::table('daftar_event')
         ->where('tingkat', 'Internasional')
+        ->where('status', 'aktif')
         ->latest('id_event')
         ->limit(8)
         ->get();
 
     $eventNasional = DB::table('daftar_event')
         ->where('tingkat', 'Nasional')
+        ->where('status', 'aktif')
         ->latest('id_event')
         ->limit(8)
         ->get();
 
     $eventDaerah = DB::table('daftar_event')
         ->where('tingkat', 'Daerah')
+        ->where('status', 'aktif')
         ->latest('id_event')
         ->limit(8)
         ->get();
 
     $eventKampus = DB::table('daftar_event')
         ->where('tingkat', 'Kampus')
+        ->where('status', 'aktif')
         ->latest('id_event')
         ->limit(8)
         ->get();
@@ -385,6 +397,10 @@ Route::post('/logout', function (Request $request) {
 
 Route::get('/dashboard', function () {
 
+    if (session('admin_id')) {
+        return redirect('/admin/dashboard');
+    }
+
     $rekomendasi = DB::table('daftar_event')
     ->orderBy('id_event', 'desc')
     ->where('is_rekomendasi',1)
@@ -661,6 +677,10 @@ Route::post('/delete_profile', function (Request $request) {
 //======= BAGIAN EVENT =======
 
 Route::get('/events', function (Request $request) {
+
+    if (session('admin_id')) {
+        return redirect('/admin/control-event');
+    }
 
     $query = DB::table('daftar_event')
         ->where('status', 'aktif');
