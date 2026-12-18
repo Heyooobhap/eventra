@@ -34,7 +34,6 @@
 
     </section>
 
-    @include('tampilan.footer')
     
 </body>
 </html>

@@ -8,13 +8,16 @@ use Illuminate\Validation\Rule;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\PembayaranBerhasil;
+use Illuminate\Support\Facades\Storage;
 
 //====== BAGIAN KONEKSI YA ========
 
 Route::get('/', function () {
     $rekomendasi = DB::table('daftar_event')
-    ->orderByRaw("FIELD(tingkat, 'Internasional', 'Nasional', 'Daerah', 'Kampus')")
-    ->limit(2)
+    ->orderBy('id_event', 'desc')
+    ->where('is_rekomendasi',1)
+    ->where('status', 'aktif')
+    ->limit(3)
     ->get();
 
     $kategori = DB::table('daftar_event')
@@ -173,10 +176,12 @@ Route::post('/login', function (Request $request) {
 
     if ($admin && ($request->password == $admin->password)) {
         session()->forget('user_id');
+        $request->session()->regenerate();
         session(['admin_id' => $admin->id_admin]);
         return redirect('/admin/dashboard');
     } elseif ($user && Hash::check($request->password, $user->password)) {
         session()->forget('admin_id');
+        $request->session()->regenerate();
         session(['user_id' => $user->id_user]);
         return redirect('dashboard');
         
@@ -186,6 +191,8 @@ Route::post('/login', function (Request $request) {
     });
 
 Route::get('/admin/dashboard', function () {
+
+    abort_unless(session('admin_id'), 403);
 
     $jumlah_event = DB::table('daftar_event')->count();
 
@@ -204,16 +211,30 @@ Route::get('/admin/dashboard', function () {
     return view('admin.dashboard', $data);
     });
 
-Route::get('/admin/rekomendasi', function () {
-    $jumlah_event = DB::table('daftar_event')->count();
+Route::get('/admin/rekomendasi', function (Request $request) {
+
+    abort_unless(session('admin_id'), 403);
+
+    $event = DB::table('daftar_event')
+    ->where('status','aktif');
+
+    if ($request->filter == 'rekomendasi') {
+    $event->where('is_rekomendasi', 1);
+    }
+
+    if ($request->search) {
+        $event->where('nama_event', 'like', '%' . $request->search . '%');
+    }
+
+    $event = $event->get();
+
+    $jumlah_event = DB::table('daftar_event')
+    ->where('status','aktif')
+    ->count();
 
     $jrekomendasi = DB::table('daftar_event')
     ->where('is_rekomendasi', 1)
     ->count();
-
-    $event = DB::table('daftar_event')
-    ->where('status','aktif')
-    ->get();
 
     $data= compact(
         'jumlah_event',
@@ -225,9 +246,7 @@ Route::get('/admin/rekomendasi', function () {
 
 Route::post('/admin/rekomendasi/tambah/{id}', function ($id) {
 
-    if (!session('admin_id')) {
-        return redirect('/login');
-    }
+    abort_unless(session('admin_id'), 403);
 
     $jumlah = DB::table('daftar_event')
         ->where('is_rekomendasi', 1)
@@ -247,9 +266,7 @@ Route::post('/admin/rekomendasi/tambah/{id}', function ($id) {
 
 Route::post('/admin/rekomendasi/hapus/{id}', function ($id) {
 
-    if (!session('admin_id')) {
-        return redirect('/login');
-    }
+    abort_unless(session('admin_id'), 403);
 
     DB::table('daftar_event')
         ->where('id_event', $id)
@@ -259,6 +276,8 @@ Route::post('/admin/rekomendasi/hapus/{id}', function ($id) {
     });
 
 Route::post('/admin/event/setuju/{id}', function ($id) {
+
+    abort_unless(session('admin_id'), 403);
 
     DB::table('daftar_event')
         ->where('id_event', $id)
@@ -274,6 +293,8 @@ Route::post('/admin/event/setuju/{id}', function ($id) {
 // Menolak event
 Route::post('/admin/event/tolak/{id}', function ($id) {
 
+    abort_unless(session('admin_id'), 403);
+
     DB::table('daftar_event')
         ->where('id_event', $id)
         ->where('status', 'pending')
@@ -283,7 +304,34 @@ Route::post('/admin/event/tolak/{id}', function ($id) {
 
     return redirect('/admin/control-event');
     });
-Route::get('/admin/control-event', function () {
+Route::get('/admin/control-event', function (Request $request) {
+
+    abort_unless(session('admin_id'), 403);
+
+    $event = DB::table('daftar_event');
+
+    // Filter pencarian nama event
+    if ($request->search) {
+        $event->where('nama_event', 'like', '%' . $request->search . '%');
+    }
+
+    // Filter kategori
+    if ($request->kategori && $request->kategori != 'semua') {
+        $event->where('jenis_event', $request->kategori);
+    }
+
+    // Filter status
+    if ($request->status == 'menunggu') {
+        $event->where('status', 'pending');
+    } elseif ($request->status == 'disetujui') {
+        $event->where('status', 'aktif');
+    } elseif ($request->status == 'ditolak') {
+        $event->where('status', 'gagal');
+    } elseif ($request->status == 'nonaktif') {
+        $event->where('status', 'expired');
+    }
+
+    $event = $event->orderBy('created_at', 'desc')->get();
 
     $jevent = DB::table('daftar_event')->count();
 
@@ -296,11 +344,8 @@ Route::get('/admin/control-event', function () {
     ->count();
 
     $jnon = DB::table('daftar_event')
-    ->where('status', ['gagal', 'expired'])
+    ->whereIn('status', ['gagal', 'expired'])
     ->count();
-
-    $event = DB::table('daftar_event')
-    ->get();
 
     $data= compact(
         'event',
@@ -313,17 +358,22 @@ Route::get('/admin/control-event', function () {
     return view('admin.control_event', $data);
     });
 
-Route::get('/admin/berita', function () {
-    return view('admin.berita');
-    });
-
 //======= BAGIAN LOGOUT =======
 
 Route::get('/logout', function () {
+
+    if (!session('user_id') && !session('admin_id')) {
+        abort(403);
+    }
+
     return view('koneksi/logout');
     });
 
 Route::post('/logout', function (Request $request) {
+
+    if (!session('user_id') && !session('admin_id')) {
+        abort(403);
+    }
 
     session()->invalidate();
     session()->regenerateToken();
@@ -446,6 +496,8 @@ Route::get('/profile', function () {
 
         return view('/dashboard/profile', compact('user'));
 
+    }else {
+        return redirect('/login');
     }
     });
 
@@ -460,16 +512,23 @@ Route::get('/edit_profile', function () {
 
     } elseif (session('user_id')) {
 
+        abort_unless(session('user_id'), 403);
+
         $user = DB::table('akun_user')
         ->where('id_user', session('user_id'))
         ->first();
 
         return view('/dashboard/edit', compact('user'));
 
+    }else {
+        return redirect('/login');
     }
     });
 
 Route::get('/edit_berhasil', function () {
+
+    abort_unless(session('user_id'), 403);
+
     if (session('admin_id')) {
 
         $admin = DB::table('akun_admin')
@@ -486,10 +545,14 @@ Route::get('/edit_berhasil', function () {
 
         return view('/dashboard/edit_berhasil', compact('user'));
 
+    }else {
+        return redirect('/login');
     }
     });
 
 Route::post('/edit_profile', function (Request $request) {
+
+    abort_unless(session('user_id'), 403);
 
     $request->validate([
     'nama' => 'required',
@@ -526,6 +589,7 @@ Route::post('/edit_profile', function (Request $request) {
 
 Route::post('/delete_profile', function (Request $request) {
 
+    abort_unless(session('user_id'), 403);
     
     $userId = session('user_id');
     if (!$userId) {
@@ -680,10 +744,14 @@ Route::get('/event/{id}', function (Request $request, $id) {
 
 Route::get('/create', function () {
 
+    abort_unless(session('user_id'), 403);
+
     return view('event/create');
     });  
 
 Route::post('/create', function (Request $request) {
+
+    abort_unless(session('user_id'), 403);
 
     $request->validate([
     'nama_event' => 'required',
@@ -741,10 +809,14 @@ Route::post('/create', function (Request $request) {
     });
 
 Route::get('/create_berhasil', function () {
+    abort_unless(session('user_id'), 403);
+
     return view('event/create_berhasil');
     });
 
 Route::post('/edit_event/{id}', function (Request $request,$id) {
+
+        abort_unless(session('user_id'), 403);
 
     $request->validate([
     'nama_event' => 'required',
@@ -780,6 +852,13 @@ Route::post('/edit_event/{id}', function (Request $request,$id) {
     ->where('id_event', $id)
     ->first();
 
+    abort_if(!$event, 404);
+
+    abort_unless(
+        (int) $event->id_user === (int) session('user_id'),
+        403
+    );
+
     if ($request->hasFile('gambar')) {
     $gambar = $request->file('gambar')->store('events', 'public');
     } else {
@@ -809,6 +888,8 @@ Route::post('/edit_event/{id}', function (Request $request,$id) {
 
 Route::get('/edit_event/{id}', function ($id) {
 
+        abort_unless(session('user_id'), 403);
+
      $event = DB::table('daftar_event')
     ->where('id_event', $id)
     ->first();
@@ -827,14 +908,25 @@ Route::get('/edit_event/{id}', function ($id) {
 
 Route::get('/edit_event_berhasil/{id}', function ($id) {
 
+        abort_unless(session('user_id'), 403);
+
      $event = DB::table('daftar_event')
     ->where('id_event', $id)
     ->first();
+
+    abort_if(!$event, 404);
+
+    abort_unless(
+        (int) $event->id_user === (int) session('user_id'),
+        403
+    );
 
     return view('event/edit_event_berhasil',compact('event'));
     });
 
 Route::post('/delete_event/{id}', function (Request $request,$id) {
+
+        abort_unless(session('user_id'), 403);
 
     if (!session('user_id')) {
         return redirect('login');
@@ -876,6 +968,8 @@ Route::post('/delete_event/{id}', function (Request $request,$id) {
 
 Route::get('/delete_event/{id}', function ($id) {
 
+        abort_unless(session('user_id'), 403);
+
      $event = DB::table('daftar_event')
     ->where('id_event', $id)
     ->first();
@@ -915,6 +1009,8 @@ Route::get('/detail_event/{id}', function ($id) {
 
 Route::get('/admin/detail_event_admin/{id}', function ($id) {
 
+    abort_unless(session('admin_id'), 403);
+    
     $event = DB::table('daftar_event')
     ->where('id_event', $id)
     ->first();
@@ -926,9 +1022,8 @@ Route::get('/admin/detail_event_admin/{id}', function ($id) {
 
 Route::get('/pembayaran/{id}', function ($id) {
 
-    if(!session('user_id')){
-    return redirect('login');
-    }
+    abort_unless(session('user_id'), 403);
+    abort_unless((int) $id === (int) session('user_id'), 403);
 
     $user = DB::table('akun_user')
     ->where('id_user', $id)
@@ -957,6 +1052,8 @@ Route::get('/pembayaran/{id}', function ($id) {
 
 Route::get('/detail_tiket/{id}', function ($id) {
 
+    abort_unless(session('user_id'), 403);
+
     if(session('user_id')){
 
     $event = DB::table('daftar_event')
@@ -977,6 +1074,8 @@ Route::get('/detail_tiket/{id}', function ($id) {
 
 Route::post('/detail_tiket/{id}', function (Request $request,$id) {
 
+    abort_unless(session('user_id'), 403);
+
     $request->validate([
     'jumlah' => 'required|numeric|min:1'
     ], [
@@ -989,6 +1088,10 @@ Route::post('/detail_tiket/{id}', function (Request $request,$id) {
     $tiket = DB::table('daftar_event')
     ->where('id_event', $id)
     ->first();
+
+    if (!$tiket || $tiket->status != 'aktif') {
+    abort(404);
+    }
 
     do {
         $nomor = 'TKT-' . random_int(100000, 999999);
@@ -1010,11 +1113,16 @@ Route::post('/detail_tiket/{id}', function (Request $request,$id) {
 
 Route::get('/data_tiket_berhasil/{id}', function ($id) {
 
+    abort_unless(session('user_id'), 403);
+
     if(session('user_id')){
 
     $tiket = DB::table('tiket')
     ->where('id_tiket', $id)
+    ->where('id_user', session('user_id'))
     ->first();
+
+    abort_if(!$tiket, 404);
 
     $user = DB::table('akun_user')
     ->where('id_user', session('user_id'))
@@ -1031,6 +1139,8 @@ Route::get('/data_tiket_berhasil/{id}', function ($id) {
 
 Route::get('/detail_peserta/{id}', function ($id) {
 
+    abort_unless(session('user_id'), 403);
+
     $event = DB::table('daftar_event')
     ->where('id_event', $id)
     ->first();
@@ -1044,9 +1154,15 @@ Route::get('/detail_peserta/{id}', function ($id) {
 
 Route::post('/detail_peserta/{id}', function (Request $request,$id) {
 
+    abort_unless(session('user_id'), 403);
+
     $peserta = DB::table('daftar_event')
     ->where('id_event', $id)
     ->first();
+
+    if (!$peserta || $peserta->status != 'aktif') {
+    abort(404);
+    }
 
     $id_peserta= DB::table('peserta')
                 ->insertGetId([
@@ -1061,11 +1177,16 @@ Route::post('/detail_peserta/{id}', function (Request $request,$id) {
 
 Route::get('/data_peserta_berhasil/{id}', function ($id) {
 
+    abort_unless(session('user_id'), 403);
+
     if(session('user_id')){
 
     $peserta = DB::table('peserta')
     ->where('id_peserta', $id)
+    ->where('id_user', session('user_id'))
     ->first();
+
+    abort_if(!$peserta, 404);
 
     if(!$peserta){
     return 'Peserta tidak ditemukan dengan ID: '.$id;
@@ -1122,6 +1243,8 @@ Route::get('/tiket_saya/{id}', function ($id) {
 
 Route::get('/riwayat_tiket/{id}', function ($id) {
 
+    abort_unless(session('user_id'), 403);
+
     if(session('user_id')){
 
     $user = DB::table('akun_user')
@@ -1170,13 +1293,12 @@ Route::get('/riwayat_tiket/{id}', function ($id) {
 
 Route::get('/pembayaran_tiket/{id}', function($id){
 
-    if(!session('user_id')){
-        return redirect('login');
-    }
+    abort_unless(session('user_id'), 403);
 
         $tiket = DB::table('tiket')
             ->join('daftar_event', 'tiket.id_event', '=', 'daftar_event.id_event')
             ->where('tiket.id_tiket', $id)
+            ->where('tiket.id_user', session('user_id'))
             ->first();
 
         if($tiket){
@@ -1201,18 +1323,20 @@ Route::get('/pembayaran_tiket/{id}', function($id){
         ]);
 
         return redirect('/data_tiket_berhasil/'.$id);
-        } 
+        } else {
+            abort(404);
+        }
         
     });
 
 Route::get('/pembayaran_tiket_peserta/{id}', function($id){
 
-    if(!session('user_id')){
-        return redirect('login');
-    }
+    abort_unless(session('user_id'), 403);
+
         $peserta = DB::table('peserta')
             ->join('daftar_event', 'peserta.id_event', '=', 'daftar_event.id_event')
             ->where('peserta.id_peserta', $id)
+            ->where('peserta.id_user', session('user_id'))
             ->first();
             
         if($peserta){
@@ -1243,9 +1367,7 @@ Route::get('/pembayaran_tiket_peserta/{id}', function($id){
 
 Route::get('/transaksi/{id}', function ($id) {
 
-    if (!session('user_id')) {
-        return redirect('login');
-    }
+    abort_unless(session('user_id'), 403);
 
     $transaksi = DB::table('pembayaran')
         ->leftJoin('peserta', 'pembayaran.id_peserta', '=', 'peserta.id_peserta')
@@ -1271,8 +1393,23 @@ Route::get('/transaksi/{id}', function ($id) {
 Route::prefix('admin/berita')->group(function () {
 
     // Menampilkan berita
-    Route::get('/', function () {
+    Route::get('/', function (Request $request) {
+
         abort_unless(session('admin_id'), 403);
+
+        $berita = DB::table('berita');
+
+        if ($request->filter == 'publikasi') {
+            $berita->where('status_berita', 'publikasi');
+        } elseif ($request->filter == 'draft') {
+            $berita->where('status_berita', 'draft');
+        }
+
+        if ($request->search) {
+            $berita->where('judul_berita', 'like', '%' . $request->search . '%');
+        }
+
+        $berita = $berita->orderBy('created_at', 'desc')->get();
 
         $jberita = DB::table('berita')->count();
 
@@ -1283,8 +1420,6 @@ Route::prefix('admin/berita')->group(function () {
         $draft = DB::table('berita')
         ->where('status_berita','draft')
         ->count();
-
-        $berita = DB::table('berita')->get();
 
         $data=compact(
             'berita',
@@ -1466,6 +1601,8 @@ Route::get('/cek-midtrans', function(){
     });
 
 Route::post('/buat-snap-token/{id}', function($id){
+
+    abort_unless(session('user_id'), 403);
 
     $pembayaran = DB::table('pembayaran')
         ->where('id_pembayaran', $id)

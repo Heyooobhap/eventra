@@ -21,9 +21,18 @@ body {
     border-top: 4px solid var(--ungu);
     border-bottom: 1px solid var(--garis);
 }
-.bar-atas-logo {
-    height: 52px;
-    width: auto;
+.eventra-wordmark {
+    display: inline-block;
+    color: #6d28d9;
+    font-family: "Figtree", sans-serif;
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: normal;
+    text-decoration: none;
+}
+.eventra-wordmark span {
+    color: #a78bfa;
 }
 .tombol-menu {
     border: 0;

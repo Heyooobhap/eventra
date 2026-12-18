@@ -257,7 +257,6 @@
 
 </main>
 
-    @include('tampilan.footer')
 
 {{-- Bootstrap JS cukup dimuat SEKALI di sini --}}
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3/dist/js/bootstrap.bundle.min.js"></script>

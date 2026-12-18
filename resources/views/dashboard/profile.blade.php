@@ -30,9 +30,8 @@
         </div>
     @endif
     <header class="profile-topbar">
-        <a class="profile-brand" href="/dashboard">
-            <span class="profile-brand-mark">E</span>
-            <span>Ventra<span class="profile-brand-star">★</span></span>
+        <a class="navbar-brand d-flex align-items-center me-4" href="/dashboard" aria-label="Eventra - Beranda">
+        <span class="eventra-wordmark">Eventra<span>.</span></span>
         </a>
         <span class="profile-topbar-title">Profil Kamu</span>
         <a class="profile-account-pill" href="/dashboard">
@@ -58,7 +57,6 @@
                 <div>
                     <span class="profile-kicker">VENTRA / AKUN</span>
                     <h1>Informasi Personal</h1>
-                    <p>Pastikan informasi akunmu selalu terbaru.</p>
                 </div>
                 <span class="profile-heading-art" aria-hidden="true"><i class="bi bi-person-vcard"></i></span>
             </div>

@@ -20,7 +20,6 @@
         <header class="checkout-heading">
             <span class="checkout-eyebrow">VENTRA / PENDAFTARAN PESERTA</span>
             <h1>Jadilah bagian dari event</h1>
-            <p>Periksa informasi event sebelum melanjutkan pendaftaran.</p>
         </header>
         <div class="checkout-grid">
             <section class="checkout-event-card" aria-label="Informasi event">

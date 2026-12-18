@@ -19,7 +19,6 @@
         {{-- HEADER HALAMAN --}}
         <section class="events-header">
             <div>
-                <span class="events-label">EXPLORE YOUR NEXT EXPERIENCE WITH EVENTRA</span>
                 <h1>Temukan Event Seru Favoritmu</h1>
             </div>
         </section>

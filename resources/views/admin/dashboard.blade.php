@@ -30,7 +30,6 @@
 
             <div class="judul-navbar">
                 <h5>Dashboard</h5>
-                <p>Halaman utama administrator</p>
             </div>
 
             <div class="profil-navbar">
@@ -62,11 +61,6 @@
 
                     <h1>Selamat datang, Admin!</h1>
 
-                    <p>
-                        Kelola rekomendasi, berita, dan event
-                        dengan mudah melalui dashboard Eventra.
-                    </p>
-
                     <div class="tanggal-banner">
                         <i class="bi bi-calendar3"></i>
                         {{ date('d/m/Y') }}
@@ -85,7 +79,6 @@
 
                 <div class="judul-bagian">
                     <h4>Ringkasan Statistik</h4>
-                    <p>Informasi aktivitas platform Eventra.</p>
                 </div>
 
                 <div class="row g-3">
@@ -186,7 +179,6 @@
 
                 <div class="judul-bagian">
                     <h4>Manajemen Eventra</h4>
-                    <p>Pilih fitur yang ingin kamu kelola.</p>
                 </div>
 
                 <!-- Atur Rekomendasi -->

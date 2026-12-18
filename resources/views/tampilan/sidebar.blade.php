@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sidebar</title>
-     <link href="{{ asset('css/app.css') }}" rel="stylesheet">
+     <link href="{{ asset('css/00-variables.css') }}" rel="stylesheet">
+     <link href="{{ asset('css/02-sidebar.css') }}" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
@@ -19,7 +20,7 @@
             <i class="bi bi-list"></i>
         </button>
         <a href="/dashboard">
-            <img class="bar-atas-logo" src="{{ asset('asset/images/Logo.png') }}" alt="Eventra">
+            <span class="eventra-wordmark">Eventra<span>.</span></span>
         </a>
     </div>
 

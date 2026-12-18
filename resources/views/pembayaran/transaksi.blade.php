@@ -20,7 +20,7 @@
 
     <nav class="navbar">
 
-        <a href="/dashboard" class="logo">eventra.</a>
+        <a href="/dashboard" class="logo">Eventra.</a>
 
         <div class="aman">
             <i class="bi bi-shield-check"></i>

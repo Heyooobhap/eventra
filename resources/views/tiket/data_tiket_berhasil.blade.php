@@ -13,7 +13,7 @@
 </head>
 <body>
     <header class="payment-topbar">
-        <a class="payment-logo" href="/dashboard">eventra<span>.</span></a>
+        <a class="payment-logo" href="/dashboard">Eventra<span>.</span></a>
         <span class="payment-secure"><i class="bi bi-shield-check"></i> Pembayaran aman</span>
     </header>
     <main class="payment-shell">

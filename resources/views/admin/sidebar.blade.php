@@ -4,7 +4,7 @@
     <!-- Logo Eventra -->
     <div class="logo-admin">
         <a href="{{ url('/admin/dashboard') }}">
-            <h1>eventra<span>.</span></h1>
+            <h1>Eventra<span>.</span></h1>
         </a>
         <p>ADMIN PANEL</p>
     </div>

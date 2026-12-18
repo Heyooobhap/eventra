@@ -16,9 +16,8 @@
         $profile = $user ?? $admin;
     @endphp
     <header class="profile-topbar">
-        <a class="profile-brand" href="/dashboard">
-            <span class="profile-brand-mark">V</span>
-            <span>Ventra<span class="profile-brand-star">★</span></span>
+        <a class="navbar-brand d-flex align-items-center me-4" href="/dashboard" aria-label="Eventra - Beranda">
+        <span class="eventra-wordmark">Eventra<span>.</span></span>
         </a>
         <span class="profile-topbar-title">Edit Profil</span>
         <a class="profile-account-pill" href="/profile">

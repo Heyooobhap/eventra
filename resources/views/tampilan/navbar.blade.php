@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>navbar</title>
-    <link href="{{ asset('css/app.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/00-variables.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/01-navbar.css') }}" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
@@ -17,8 +18,8 @@
     <nav class="navbar navbar-expand-lg navbar-custom">
   <div class="container py-2">
  
-    <a class="navbar-brand d-flex align-items-center me-4" href="/dashboard">
-    <img src="{{ asset('asset/images/Logo.png') }}" alt="" style="height: 70px; width: auto;">Home
+    <a class="navbar-brand d-flex align-items-center me-4" href="/dashboard" aria-label="Eventra - Beranda">
+        <span class="eventra-wordmark">Eventra<span>.</span></span>
     </a>
  
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
@@ -70,24 +71,12 @@
     </ul>
 </div>
 
-      
-        <form action="/events" method="GET"
-            class="search-box d-flex align-items-center flex-grow-1 px-2 my-3 my-lg-0"
-            role="search">
-
-            <input
-                class="form-control"
-                type="search"
-                name="search"
-                value="{{ request('search') }}"
-                placeholder="Cari event..."
-                aria-label="Cari event">
-
-            <button class="btn" type="submit" aria-label="Cari">
-                <i class="bi bi-search fs-5"></i>
-            </button>
-        </form>
-
+      <form class="search-box d-flex align-items-center flex-grow-1 px-2 my-3 my-lg-0" role="search">
+        <input class="form-control" type="search" placeholder="" aria-label="Cari ">
+        <button class="btn" type="submit" aria-label="Cari">
+          <i class="bi bi-search fs-5"></i>
+        </button>
+      </form>
       
       <ul class="navbar-nav ms-lg-4">
         <li class="nav-item dropdown">

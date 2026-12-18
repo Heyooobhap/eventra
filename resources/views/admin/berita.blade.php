@@ -57,10 +57,6 @@
 
                     <h1>Kelola Berita Eventra</h1>
 
-                    <p>
-                        Buat, kelola, dan publikasikan informasi
-                        terbaru untuk seluruh pengguna Eventra.
-                    </p>
                 </div>
 
                 <div class="ikon-banner">
@@ -141,40 +137,50 @@
                     </a>
 
                 </div>
-
+                
                 <!-- Pencarian dan Filter -->
                 <div class="bagian-filter">
 
-                    <div class="kolom-pencarian">
+                    <form action="/admin/berita" method="GET" class="d-flex gap-3">
 
-                        <i class="bi bi-search"></i>
+                        <div class="kolom-pencarian">
+                            <i class="bi bi-search"></i>
 
-                        <input type="text"
-                            id="cariBerita"
-                            placeholder="Cari judul berita..."
-                            aria-label="Cari judul berita">
+                            <input type="text"
+                                name="search"
+                                id="cariBerita"
+                                value="{{ request('search') }}"
+                                placeholder="Cari berita..."
+                                aria-label="Cari judul berita">
+                        </div>
 
-                    </div>
+                        <select name="filter"
+                            id="filterBerita"
+                            class="filter-berita"
+                            aria-label="Filter status berita"
+                            onchange="this.form.submit()">
 
-                    <select id="filterBerita"
-                        class="filter-berita"
-                        aria-label="Filter status berita">
+                            <option value="semua"
+                                {{ request('filter') == 'semua' || !request('filter') ? 'selected' : '' }}>
+                                Semua Status
+                            </option>
 
-                        <option value="semua">
-                            Semua Status
-                        </option>
+                            <option value="publikasi"
+                                {{ request('filter') == 'publikasi' ? 'selected' : '' }}>
+                                Dipublikasikan
+                            </option>
 
-                        <option value="publikasi">
-                            Dipublikasikan
-                        </option>
+                            <option value="draft"
+                                {{ request('filter') == 'draft' ? 'selected' : '' }}>
+                                Draft
+                            </option>
 
-                        <option value="draft">
-                            Draft
-                        </option>
+                        </select>
 
-                    </select>
+                    </form>
 
                 </div>
+
 
                 <!-- Tabel Berita -->
                 <div class="table-responsive">
@@ -195,82 +201,78 @@
 
                         <tbody id="daftarBerita">
 
-                            <tbody>
+                                @forelse ($berita as $item)
 
-    @forelse ($berita as $item)
+                                    <tr>
 
-        <tr>
+                                        <td>{{ $loop->iteration }}</td>
 
-            <td>{{ $loop->iteration }}</td>
+                                        <td>{{ $item->judul_berita }}</td>
 
-            <td>{{ $item->judul_berita }}</td>
+                                        <td>
+                                            {{ date('d-m-Y', strtotime($item->created_at)) }}
+                                        </td>
 
-            <td>
-                {{ date('d-m-Y', strtotime($item->created_at)) }}
-            </td>
+                                        <td>
+                                            @if ($item->status_berita == 'publikasi')
 
-            <td>
-                @if ($item->status_berita == 'publikasi')
+                                                <span class="badge bg-success">
+                                                    Dipublikasikan
+                                                </span>
 
-                    <span class="badge bg-success">
-                        Dipublikasikan
-                    </span>
+                                            @else
 
-                @else
+                                                <span class="badge bg-warning text-dark">
+                                                    Draft
+                                                </span>
 
-                    <span class="badge bg-warning text-dark">
-                        Draft
-                    </span>
+                                            @endif
+                                        </td>
 
-                @endif
-            </td>
+                                        <td>
 
-            <td>
+                                            <div class="d-flex gap-2">
 
-                <div class="d-flex gap-2">
+                                                <!-- Edit Berita -->
+                                                <a href="{{ route('admin.berita.edit', $item->id_berita) }}"
+                                                    class="btn btn-sm btn-outline-primary">
 
-                    <!-- Edit Berita -->
-                    <a href="{{ route('admin.berita.edit', $item->id_berita) }}"
-                        class="btn btn-sm btn-outline-primary">
+                                                    <i class="bi bi-pencil-square"></i>
+                                                    Edit
 
-                        <i class="bi bi-pencil-square"></i>
-                        Edit
+                                                </a>
 
-                    </a>
+                                                <!-- Hapus Berita -->
+                                                <form action="{{ route('admin.berita.destroy', $item->id_berita) }}"
+                                                    method="POST">
 
-                    <!-- Hapus Berita -->
-                    <form action="{{ route('admin.berita.destroy', $item->id_berita) }}"
-    method="POST">
+                                                    @csrf
 
-    @csrf
+                                                    <button type="submit"
+                                                        class="btn btn-sm btn-outline-danger">
 
-    <button type="submit"
-        class="btn btn-sm btn-outline-danger">
+                                                        <i class="bi bi-trash"></i>
+                                                        Hapus
 
-        <i class="bi bi-trash"></i>
-        Hapus
+                                                    </button>
 
-    </button>
+                                                </form>
 
-</form>
+                                            </div>
 
-                </div>
+                                        </td>
 
-            </td>
+                                    </tr>
 
-        </tr>
+                                @empty
 
-    @empty
+                                    <tr>
+                                        <td colspan="5" class="text-center py-4">
+                                            Belum ada berita.
+                                        </td>
+                                    </tr>
 
-        <tr>
-            <td colspan="5" class="text-center py-4">
-                Belum ada berita.
-            </td>
-        </tr>
-
-    @endforelse
-
-</tbody>
+                                @endforelse
 
                         </tbody>
 
@@ -281,7 +283,7 @@
                 <div class="bagian-bawah-tabel">
 
                     <span id="jumlahData">
-                        Menampilkan {{$jberita}} berita
+                        Menampilkan {{$berita->count()}} berita
                     </span>
 
                 </div>

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Masuk — Ventra</title>
+    <title>Masuk — Eventra</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -14,19 +14,17 @@
 <body class="ventra-login-page">
     <main class="register-shell">
         <section class="register-story login-story">
-            <a href="/register" class="register-brand" aria-label="Ventra">
-                <span class="register-brand-mark">E</span>
-                <span>Ventra<span class="register-brand-star">★</span></span>
+            <a href="/dashboard" class="register-brand" aria-label="Eventra">
+                <span class="register-wordmark">Eventra<span>.</span></span>
             </a>
             <div class="register-story-copy">
                 <span class="register-overline"><span></span> SELAMAT DATANG  </span>
-                <h1>Cari Event <br> Bersama <em>Ventra.</em></h1>
+                <h1>Cari Event <br> Bersama <em><span class="register-brand-text">Eventra.</span></em></h1>
             </div>
-            <span class="register-side-caption">VENTRA / Event & Experience</span>
         </section>
         <section class="register-form-panel">
             <div class="register-form-card">
-                <h2>Masuk ke Ventra</h2>
+                <h2>Masuk ke <span class="register-brand-text">Eventra.</span></h2>
                 <p class="register-intro">Gunakan email dan password akunmu untuk melanjutkan.</p>
                 @if ($errors->any())
                     <div class="register-errors" role="alert">
@@ -50,9 +48,8 @@
                     <button class="register-submit" type="submit">Masuk <i class="bi bi-arrow-up-right"></i></button>
                 </form>
                 <p class="register-login-prompt">Belum punya akun? <a href="{{ url('/register') }}">Daftar di sini</a></p>
-                <p class="register-footnote"><i class="bi bi-shield-check"></i> Login aman, perjalananmu lanjut.</p>
             </div>
-            <span class="register-copyright">© {{ date('Y') }} Ventra. Temukan eventmu.</span>
+            <span class="register-copyright">© {{ date('Y') }} <span class="register-brand-text">Eventra.</span> Temukan eventmu.</span>
         </section>
     </main>
 </body>

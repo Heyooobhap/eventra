@@ -20,7 +20,6 @@
         <header class="checkout-heading">
             <span class="checkout-eyebrow">VENTRA / TIKET PENONTON</span>
             <h1>Amankan tempatmu</h1>
-            <p>Pilih jumlah tiket untuk event yang ingin kamu hadiri.</p>
         </header>
         <div class="checkout-grid">
             <section class="checkout-event-card" aria-label="Informasi event">

@@ -31,7 +31,6 @@
         {{-- HEADER HALAMAN --}}
         <section class="events-header">
             <div>
-                <span class="events-label">CREATE YOUR NEXT EXPERIENCE</span>
                 <h1>Buat Event Seru </h1>
             </div>
 

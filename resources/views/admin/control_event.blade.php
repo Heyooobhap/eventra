@@ -59,11 +59,6 @@
 
                     <h1>Control Event</h1>
 
-                    <p>
-                        Pantau, tinjau, dan kelola seluruh event
-                        yang terdaftar di platform Eventra.
-                    </p>
-
                 </div>
 
                 <div class="ikon-banner">
@@ -161,58 +156,49 @@
                 <!-- Filter -->
                 <div class="bagian-filter">
 
-                    <div class="kolom-pencarian">
+                    <form action="/admin/control-event" method="GET" class="d-flex gap-3">
 
-                        <i class="bi bi-search"></i>
+                        <div class="kolom-pencarian">
+                            <i class="bi bi-search"></i>
 
-                        <input type="text"
-                            id="cariEvent"
-                            placeholder="Cari nama event..."
-                            aria-label="Cari event">
+                            <input type="text"
+                                name="search"
+                                id="cariEvent"
+                                value="{{ request('search') }}"
+                                placeholder="Cari nama event..."
+                                aria-label="Cari event">
+                        </div>
 
-                    </div>
+                        <select name="kategori"
+                            id="filterKategori"
+                            class="filter-event"
+                            onchange="this.form.submit()">
 
-                    <select id="filterKategori"
-                        class="filter-event"
-                        aria-label="Filter kategori">
+                            <option value="semua">Semua Kategori</option>
 
-                        <option value="semua">
-                            Semua Kategori
-                        </option>
+                            <option value="Olahraga" {{ request('kategori') == 'Olahraga' ? 'selected' : '' }}>Olahraga</option>
+                            <option value="Teknologi" {{ request('kategori') == 'Teknologi' ? 'selected' : '' }}>Teknologi</option>
+                            <option value="Sains_dan_Math" {{ request('kategori') == 'Sains_dan_Math' ? 'selected' : '' }}>Sains dan Math</option>
+                            <option value="Agama" {{ request('kategori') == 'Agama' ? 'selected' : '' }}>Agama</option>
+                            <option value="Seni_dan_Kebudayaan" {{ request('kategori') == 'Seni_dan_Kebudayaan' ? 'selected' : '' }}>Seni dan Kebudayaan</option>
 
-                        <option value="Olahraga">Olahraga</option>
-                        <option value="E-Sport">E-Sport</option>
-                        <option value="Seminar">Seminar</option>
-                        <option value="Musik">Musik</option>
-                        <option value="Desain">Desain</option>
+                        </select>
 
-                    </select>
+                        <select name="status"
+                            id="filterStatus"
+                            class="filter-event"
+                            onchange="this.form.submit()">
 
-                    <select id="filterStatus"
-                        class="filter-event"
-                        aria-label="Filter status">
+                            <option value="semua">Semua Status</option>
 
-                        <option value="semua">
-                            Semua Status
-                        </option>
+                            <option value="menunggu" {{ request('status') == 'menunggu' ? 'selected' : '' }}>Menunggu Persetujuan</option>
+                            <option value="disetujui" {{ request('status') == 'disetujui' ? 'selected' : '' }}>Disetujui</option>
+                            <option value="ditolak" {{ request('status') == 'ditolak' ? 'selected' : '' }}>Ditolak</option>
+                            <option value="nonaktif" {{ request('status') == 'nonaktif' ? 'selected' : '' }}>Nonaktif</option>
 
-                        <option value="menunggu">
-                            Menunggu Persetujuan
-                        </option>
+                        </select>
 
-                        <option value="disetujui">
-                            Disetujui
-                        </option>
-
-                        <option value="ditolak">
-                            Ditolak
-                        </option>
-
-                        <option value="nonaktif">
-                            Nonaktif
-                        </option>
-
-                    </select>
+                    </form>
 
                 </div>
 
@@ -265,7 +251,7 @@
                 <div class="bagian-bawah-tabel">
 
                     <span id="jumlahData">
-                        Menampilkan {{$jevent}} event
+                        Menampilkan {{$event->count()}} event
                     </span>
 
                 </div>

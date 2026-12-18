@@ -6,7 +6,7 @@
     <div class="container">
         <div class="footer-grid">
             <section class="footer-intro">
-                <a href="/dashboard" class="footer-wordmark">eventra<span>.</span></a>
+                <a href="/dashboard" class="footer-wordmark">Eventra<span>.</span></a>
                 <p>Temukan berbagai event, kompetisi, dan pengalaman menarik dalam satu platform.</p>
                 <div class="footer-socials" aria-label="Media sosial">
                     <span aria-hidden="true"><i class="bi bi-instagram"></i></span>

@@ -56,10 +56,6 @@
 
                     <h1>Rekomendasi Event</h1>
 
-                    <p>
-                        Pilih dan atur event terbaik untuk
-                        ditampilkan pada beranda pengguna Eventra.
-                    </p>
                 </div>
 
                 <div class="ikon-banner">
@@ -118,26 +114,32 @@
                 <!-- Pencarian dan Filter -->
                 <div class="bagian-filter">
 
-                    <div class="kolom-pencarian">
+                    <form action="/admin/rekomendasi" method="GET">
 
-                        <i class="bi bi-search"></i>
+                        <div class="kolom-pencarian">
 
-                        <input type="text"
-                            id="cariEvent"
-                            placeholder="Cari nama event..."
-                            aria-label="Cari nama event">
+                            <i class="bi bi-search"></i>
 
-                    </div>
+                            <input type="text"
+                                name="search"
+                                id="cariEvent"
+                                value="{{ request('search') }}"
+                                placeholder="Cari event..."
+                                aria-label="Cari nama event">
+
+                        </div>
+
+                    </form>
 
                     <select id="filterEvent"
                         class="filter-event"
                         aria-label="Filter rekomendasi">
 
-                        <option value="semua">
+                        <option value="semua" {{ request('filter') != 'rekomendasi' ? 'selected' : '' }}>
                             Semua Event
                         </option>
 
-                        <option value="aktif">
+                        <option value="rekomendasi" {{ request('filter') == 'rekomendasi' ? 'selected' : '' }}>
                             Direkomendasikan
                         </option>
 
@@ -206,7 +208,7 @@
                 <div class="bagian-bawah-tabel">
 
                     <span id="jumlahData">
-                        Menampilkan {{$jumlah_event}} event
+                        Menampilkan {{$event->count()}} event
                     </span>
 
                 </div>
@@ -271,6 +273,20 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3/dist/js/bootstrap.bundle.min.js"></script>
 
     <script src="{{ asset('js/admin/rekomendasi.js') }}"></script>
+
+    <script>
+    document.getElementById('filterEvent').addEventListener('change', function () {
+
+        let url = '/admin/rekomendasi';
+
+        if (this.value == 'rekomendasi') {
+            url += '?filter=rekomendasi';
+        }
+
+        window.location.href = url;
+
+    });
+    </script>
 
 </body>
 
